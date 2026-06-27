@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Cooking the Indian Film Industry</title>
+<style>
+:root{
+  --steel-900:#11161c;--steel-800:#171f29;--steel-700:#1f2a36;--steel-600:#2c3a49;
+  --steel-line:#3a4b5c;--copper:#c8743a;--copper-bright:#e98c46;--cream:#f4e8d0;
+  --cream-dim:#cbbfa6;--vermilion:#e0492f;--vermilion-glow:#ff6a4a;--teal:#34b3a0;
+  --teal-deep:#1c6f64;--gold:#e8c267;--gold-deep:#a9842f;--ink:#0b0e12;
+  --good:#5fc97f;--warn:#e8b04a;--bad:#e0492f;--purple:#9b6fd4;
+  --shadow:0 18px 40px -12px rgba(0,0,0,.7);--r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;}
+body{
+  background:radial-gradient(1200px 700px at 80% -10%,#243240 0%,transparent 60%),
+    radial-gradient(900px 600px at -10% 110%,#20140d 0%,transparent 55%),var(--steel-900);
+  color:var(--cream);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:.5px;}
+button{font-family:inherit;cursor:pointer;border:none;}
+::selection{background:var(--copper);color:#1a120a;}
+
+/* BOOT */
+#boot{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:radial-gradient(800px 500px at 50% 30%,#2a3b49 0%,transparent 70%),linear-gradient(180deg,#0d1117,#08251f 120%);
+  transition:opacity .7s ease,visibility .7s;}
+#boot.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.boot-pot{font-size:74px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));animation:bob 2.6s ease-in-out infinite;}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg);}}
+#boot h1{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(28px,7vw,64px);line-height:.92;margin:14px 0 6px;
+  background:linear-gradient(180deg,#fbe9bf,#e09a4d 60%,#b8682c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 0 rgba(0,0,0,.25);}
+#boot .tag{color:var(--cream-dim);font-style:italic;font-size:clamp(13px,2.6vw,18px);max-width:520px;}
+#boot .sub{margin-top:6px;color:#7e8f9b;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+.start-btn{margin-top:30px;padding:16px 38px;border-radius:50px;font-weight:800;font-size:17px;color:#1a120a;text-transform:uppercase;letter-spacing:1px;
+  background:linear-gradient(180deg,#f6c969,#d68a36);box-shadow:0 14px 30px -8px rgba(214,138,54,.7),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .12s ease,box-shadow .2s;}
+.start-btn:hover{transform:translateY(-2px) scale(1.02);}
+.start-btn:active{transform:translateY(1px) scale(.98);}
+.boot-credits{margin-top:22px;font-size:11px;color:#5f7180;letter-spacing:1px;max-width:560px;}
+
+/* TOP */
+#top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--steel-line);
+  background:linear-gradient(180deg,rgba(23,31,41,.96),rgba(17,22,28,.92));backdrop-filter:blur(6px);position:sticky;top:0;z-index:40;}
+#top .logo{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:15px;
+  background:linear-gradient(180deg,#fbe9bf,#d68a36);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#top .crumb{font-size:11px;color:#7e8f9b;letter-spacing:1px;text-transform:uppercase;}
+#top .spacer{flex:1;}
+.chip{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--cream-dim);border:1px solid var(--steel-line);padding:5px 10px;border-radius:30px;background:rgba(255,255,255,.02);}
+.ghost-btn{background:transparent;color:var(--cream-dim);border:1px solid var(--steel-line);padding:7px 13px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.5px;transition:.15s;}
+.ghost-btn:hover{color:var(--cream);border-color:var(--copper);}
+
+/* LAYOUT */
+#stage{display:grid;grid-template-columns:300px 1fr 300px;gap:14px;padding:14px;max-width:1500px;margin:0 auto;align-items:start;}
+@media(max-width:1100px){#stage{grid-template-columns:1fr;}}
+.panel{background:linear-gradient(180deg,var(--steel-700),var(--steel-800));border:1px solid var(--steel-line);border-radius:var(--r);box-shadow:var(--shadow);}
+.panel-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--steel-line);}
+.panel-head h3{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cream);}
+.panel-head .dot{width:8px;height:8px;border-radius:50%;background:var(--copper);box-shadow:0 0 10px var(--copper);}
+
+/* PANTRY */
+#pantry .scroll{max-height:54vh;overflow:auto;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+@media(max-width:1100px){#pantry .scroll{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));max-height:none;}}
+.ing{position:relative;border-radius:12px;padding:10px 9px 9px;cursor:grab;user-select:none;
+  background:linear-gradient(180deg,var(--steel-600),var(--steel-700));border:1px solid var(--steel-line);
+  transition:transform .12s,box-shadow .2s,border-color .2s;touch-action:none;}
+.ing:hover{transform:translateY(-3px);border-color:var(--copper);box-shadow:0 10px 22px -10px rgba(200,116,58,.6);}
+.ing:active{cursor:grabbing;}
+.ing.dragging{opacity:.35;}
+.ing .ico{font-size:24px;line-height:1;}
+.ing .nm{font-size:12px;font-weight:800;margin-top:5px;letter-spacing:.3px;}
+.ing .role{font-size:9px;color:#8295a2;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.ing .qty{position:absolute;top:6px;right:7px;font-size:10px;font-weight:800;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--copper);color:#1a120a;opacity:0;transform:scale(.6);transition:.18s;}
+.ing.has-qty .qty{opacity:1;transform:scale(1);}
+.ing.locked{cursor:default;background:repeating-linear-gradient(45deg,#161d26,#161d26 8px,#1a222c 8px,#1a222c 16px);border-style:dashed;border-color:#2c3a49;}
+.ing.locked .ico,.ing.locked .nm,.ing.locked .role{filter:blur(5px);opacity:.5;color:#6c7d8a;}
+.ing.locked::after{content:"🔒";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;filter:none;}
+.ing.locked:hover{transform:none;border-color:#2c3a49;box-shadow:none;}
+.ing.secret{border-color:var(--purple);box-shadow:0 0 16px -4px var(--purple);}
+.ing.justborn{animation:born .8s ease;}
+@keyframes born{0%{transform:scale(.2) rotate(-20deg);opacity:0;}60%{transform:scale(1.15) rotate(6deg);}100%{transform:scale(1);}}
+.ing .tap-tip{position:absolute;bottom:5px;right:7px;font-size:8px;color:#5f7180;}
+
+#ghost{position:fixed;z-index:300;pointer-events:none;font-size:40px;left:0;top:0;transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:transform .08s;display:none;}
+
+/* fusion hint strip */
+.fuse-hint{margin:0 10px 10px;padding:8px 10px;border:1px dashed var(--purple);border-radius:10px;font-size:10px;color:#c4a9e6;line-height:1.45;background:rgba(155,111,212,.07);}
+.fuse-hint b{color:#d8c2f3;}
+
+/* KITCHEN */
+#kitchen{position:relative;overflow:hidden;}
+.stove{padding:16px 16px 8px;}
+.recipe-name{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(18px,3vw,26px);text-align:center;
+  background:linear-gradient(180deg,#fbe9bf,#d68a36);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.recipe-sub{text-align:center;font-size:11px;color:#8295a2;letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+
+.potwrap{position:relative;height:300px;display:flex;align-items:flex-end;justify-content:center;margin-top:8px;}
+#potzone{position:relative;width:280px;height:230px;display:flex;align-items:center;justify-content:center;border-radius:18px;transition:box-shadow .25s,transform .12s;}
+#potzone.over{box-shadow:inset 0 0 0 3px var(--copper-bright),0 0 50px -6px var(--copper);transform:scale(1.01);}
+#potzone.frozen{box-shadow:inset 0 0 0 3px #7cc4ff,0 0 50px -6px #4a9fe0;}
+.pot-svg{width:260px;height:240px;overflow:visible;transition:filter .4s;}
+.pot-svg.frozen{filter:hue-rotate(150deg) saturate(1.4) brightness(1.1);}
+.flame{transform-origin:center bottom;animation:flick .42s ease-in-out infinite alternate;}
+@keyframes flick{from{transform:scaleY(.82) scaleX(1.04);}to{transform:scaleY(1.12) scaleX(.94);}}
+.drop-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#7e8f9b;text-align:center;pointer-events:none;transition:opacity .3s;}
+.drop-hint b{color:var(--copper-bright);}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:5;}
+
+/* mic props that pop from pot */
+.prop{position:absolute;font-size:22px;pointer-events:none;z-index:6;opacity:0;}
+
+.controls{display:flex;gap:8px;justify-content:center;padding:6px 14px 14px;flex-wrap:wrap;}
+.ctl{display:flex;align-items:center;gap:7px;background:var(--steel-700);border:1px solid var(--steel-line);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.5px;}
+.heat-slider{appearance:none;width:120px;height:6px;border-radius:5px;outline:none;background:linear-gradient(90deg,var(--teal),var(--gold),var(--vermilion));}
+.heat-slider::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--steel-800),0 2px 6px rgba(0,0,0,.5);cursor:pointer;}
+.heat-slider::-moz-range-thumb{width:18px;height:18px;border:none;border-radius:50%;background:#fff;cursor:pointer;}
+.cook-btn{padding:11px 24px;border-radius:30px;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px;color:#1a120a;background:linear-gradient(180deg,#f6c969,#d68a36);box-shadow:0 10px 22px -8px rgba(214,138,54,.7);transition:transform .12s;}
+.cook-btn:hover{transform:translateY(-2px);}
+.cook-btn:active{transform:translateY(1px);}
+.clr-btn{padding:11px 18px;border-radius:30px;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:12px;color:var(--cream-dim);background:var(--steel-700);border:1px solid var(--steel-line);}
+.clr-btn:hover{color:var(--vermilion-glow);border-color:var(--vermilion);}
+
+.in-pot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 16px 6px;min-height:30px;}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--steel-700);border:1px solid var(--steel-line);border-radius:30px;padding:4px 6px 4px 9px;font-size:11px;font-weight:700;animation:pop .3s ease;}
+@keyframes pop{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+.pill .x{width:16px;height:16px;border-radius:50%;background:var(--steel-600);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--cream-dim);cursor:pointer;}
+.pill .x:hover{background:var(--vermilion);color:#fff;}
+
+/* METERS */
+#meters .scroll{padding:12px;display:flex;flex-direction:column;gap:13px;}
+.meter .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.5px;margin-bottom:5px;}
+.meter .lab .name{color:var(--cream);text-transform:uppercase;font-weight:700;font-size:10.5px;letter-spacing:1px;}
+.meter .lab .val{font-weight:800;font-size:12px;}
+.bar{height:10px;border-radius:6px;background:#0e141a;overflow:hidden;position:relative;border:1px solid #0a0f14;}
+.bar.hidden-meter .fill{filter:blur(5px) brightness(.5);}
+.bar.hidden-meter::after{content:"⚡ OFFLINE";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;letter-spacing:2px;color:#7e8f9b;font-weight:800;}
+.bar .fill{height:100%;border-radius:6px;width:50%;transition:width .6s cubic-bezier(.22,1,.36,1),background .4s;background:linear-gradient(90deg,var(--teal-deep),var(--teal));position:relative;}
+.bar .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:translateX(-100%);animation:shimmer 2.4s linear infinite;}
+@keyframes shimmer{to{transform:translateX(120%);}}
+.gauges{display:flex;gap:8px;padding:0 12px 12px;}
+.gauge{flex:1;text-align:center;background:var(--steel-700);border:1px solid var(--steel-line);border-radius:10px;padding:9px 4px;}
+.gauge .g-ico{font-size:18px;}
+.gauge .g-val{font-weight:800;font-size:15px;margin-top:2px;}
+.gauge .g-lab{font-size:8.5px;color:#8295a2;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+/* CCTV */
+#cctv{margin:0 12px 12px;background:#0b0f14;border:1px solid var(--steel-line);border-radius:10px;overflow:hidden;}
+#cctv .cctv-head{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#11161c;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#7e8f9b;}
+#cctv .rec{width:7px;height:7px;border-radius:50%;background:var(--vermilion);box-shadow:0 0 8px var(--vermilion);animation:blink 1.1s infinite;}
+@keyframes blink{50%{opacity:.25;}}
+#cctv .log{height:84px;overflow:auto;padding:6px 9px;font-family:"Courier New",monospace;font-size:10px;line-height:1.55;color:#9fe6c8;}
+#cctv .log .t{color:#5f7180;}
+#cctv .log .warn{color:var(--vermilion-glow);}
+#cctv .log .good{color:#6fe0a0;}
+
+/* TOASTS */
+#toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,440px);}
+.toast{width:100%;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:700;display:flex;gap:9px;align-items:center;box-shadow:var(--shadow);
+  animation:toastIn .35s ease,toastOut .4s ease forwards;animation-delay:0s,3.4s;border:1px solid var(--steel-line);background:linear-gradient(180deg,var(--steel-700),var(--steel-800));}
+.toast.bad{border-color:var(--vermilion);background:linear-gradient(180deg,#2a1714,#1a0f0d);color:#ffd9cf;}
+.toast.good{border-color:var(--teal);background:linear-gradient(180deg,#102a26,#0c1c19);color:#cdf6ec;}
+.toast.gold{border-color:var(--gold);background:linear-gradient(180deg,#2a2410,#1a160a);color:#ffeec2;}
+.toast.secret{border-color:var(--purple);background:linear-gradient(180deg,#241a33,#160f22);color:#e7d6ff;}
+.toast .ti{font-size:18px;}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0;}}
+@keyframes toastOut{to{transform:translateY(-8px);opacity:0;}}
+
+/* HOST bubble (cooking show / inspector live commentary) */
+#host{position:fixed;left:18px;bottom:18px;z-index:115;width:min(330px,80vw);display:flex;gap:10px;align-items:flex-end;
+  opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s;pointer-events:none;}
+#host.show{opacity:1;transform:translateY(0);}
+#host .avatar{font-size:38px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));flex-shrink:0;animation:bob 3s ease-in-out infinite;}
+#host .bubble{background:linear-gradient(180deg,#222e3a,#161d26);border:1px solid var(--copper);border-radius:14px 14px 14px 4px;padding:10px 13px;font-size:12.5px;line-height:1.45;box-shadow:var(--shadow);}
+#host .bubble .who{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--copper-bright);margin-bottom:3px;font-weight:800;}
+
+/* TOOLTIP */
+#tip{position:fixed;z-index:90;width:240px;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s;
+  background:linear-gradient(180deg,#222e3a,#161d26);border:1px solid var(--copper);border-radius:12px;padding:12px;box-shadow:var(--shadow);}
+#tip.show{opacity:1;transform:translateY(0);}
+#tip .t-top{display:flex;align-items:center;gap:8px;}
+#tip .t-ico{font-size:24px;}
+#tip .t-nm{font-weight:800;font-size:14px;}
+#tip .t-role{font-size:9px;color:var(--copper-bright);text-transform:uppercase;letter-spacing:1px;}
+#tip .t-desc{font-size:11px;font-style:italic;color:var(--cream-dim);margin:8px 0 9px;line-height:1.4;}
+.stat{margin:5px 0;}
+.stat .s-lab{display:flex;justify-content:space-between;font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#9fb0bd;}
+.stat .s-bar{height:6px;border-radius:4px;background:#0e141a;margin-top:3px;overflow:hidden;}
+.stat .s-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--copper),var(--gold));}
+
+/* MODALS */
+.modal-bg{position:fixed;inset:0;z-index:150;background:rgba(6,9,12,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:.3s;}
+.modal-bg.show{opacity:1;visibility:visible;}
+.modal{width:min(680px,96vw);max-height:90vh;overflow:auto;border-radius:18px;background:linear-gradient(180deg,#1d2731,#141b23);border:1px solid var(--steel-line);box-shadow:var(--shadow);transform:scale(.92);transition:transform .3s;}
+.modal-bg.show .modal{transform:scale(1);}
+.modal-head{padding:18px 20px;border-bottom:1px solid var(--steel-line);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:linear-gradient(180deg,#1d2731,#1a232c);z-index:2;}
+.modal-head h2{font-size:16px;letter-spacing:1px;text-transform:uppercase;}
+.modal-head .close{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--steel-700);color:var(--cream-dim);border:1px solid var(--steel-line);font-size:16px;}
+.modal-head .close:hover{color:var(--vermilion-glow);border-color:var(--vermilion);}
+.modal-body{padding:20px;}
+
+/* RESULT */
+/* MICHELIN INSPECTION REPORT card */
+.report{position:relative;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#f6efdd,#ece0c4);color:#2a2114;
+  border:1px solid #d8c79a;box-shadow:0 20px 50px -16px rgba(0,0,0,.6);padding:0 0 16px;}
+.report::before{content:"";position:absolute;inset:7px;border:1.5px solid #c9a64a;border-radius:11px;pointer-events:none;opacity:.55;}
+.report-top{text-align:center;padding:18px 18px 10px;background:linear-gradient(180deg,#7a1f1c,#5e1614);color:#f6e6c8;position:relative;}
+.report-seal{font-size:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));}
+.report-title{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:2px;font-size:clamp(15px,3.4vw,21px);margin-top:3px;color:#f3d9a4;}
+.report-sub{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:#d8b894;margin-top:3px;font-style:italic;}
+.report-meta{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d8c79a;border-bottom:1px solid #d8c79a;}
+.report-meta>div{background:#f3ecd8;padding:9px 14px;display:flex;flex-direction:column;gap:1px;}
+.rm-lab{font-size:8.5px;letter-spacing:1.5px;text-transform:uppercase;color:#9a8456;font-weight:800;}
+.rm-val{font-size:13px;font-weight:700;color:#2a2114;}
+@media(max-width:520px){.report-meta{grid-template-columns:1fr;}}
+.report-cats{padding:8px 16px 4px;}
+.insp-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #d3bf90;
+  opacity:0;transform:translateX(-10px);}
+.insp-row.in{animation:guestIn .4s ease forwards;}
+.insp-row:last-child{border-bottom:none;}
+.insp-cat{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#3a2e1a;min-width:130px;flex-shrink:0;padding-top:1px;}
+.insp-rate{display:flex;flex-direction:column;gap:2px;align-items:flex-end;text-align:right;flex:1;}
+.insp-stars{font-size:16px;letter-spacing:2px;color:#b8860b;line-height:1;}
+.insp-note{font-size:11px;font-style:italic;color:#6e5d3c;line-height:1.35;}
+.report-overall{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 16px 0;padding:12px;border-radius:10px;
+  background:linear-gradient(180deg,#2a2114,#1c160c);color:#f3d9a4;}
+.ro-lab{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c9a64a;font-weight:800;}
+.ro-stars{font-size:22px;letter-spacing:3px;color:#e8c267;}
+.ro-name{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:1px;color:#f6e6c8;}
+.report-notes{margin:12px 16px 0;padding:13px 15px;border-radius:10px;background:#fbf5e6;border:1px solid #e0d0a4;border-left:4px solid #7a1f1c;}
+.rn-head{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7a1f1c;font-weight:800;margin-bottom:7px;}
+.report-notes p{font-size:13.5px;line-height:1.55;color:#3a2e1a;margin:0 0 4px;font-style:italic;}
+.report-stamp{position:absolute;right:14px;bottom:12px;border:3px double #a83228;color:#a83228;font-family:"Arial Black",Impact,sans-serif;
+  text-transform:uppercase;letter-spacing:2px;font-size:13px;padding:5px 11px;border-radius:6px;transform:rotate(-11deg);opacity:.82;pointer-events:none;}
+@media(max-width:520px){.report-stamp{position:static;display:inline-block;margin:12px 0 0 16px;transform:rotate(-4deg);}}
+.verdict-hero{text-align:center;padding:8px 0 16px;}
+.stars{font-size:34px;letter-spacing:4px;filter:drop-shadow(0 3px 8px rgba(232,194,103,.4));}
+.verdict-title{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(22px,5vw,34px);margin-top:8px;
+  background:linear-gradient(180deg,#fbe9bf,#d68a36);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.verdict-dish{font-size:13px;color:var(--copper-bright);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.verdict-michelin{font-style:italic;color:var(--cream-dim);font-size:14px;margin-top:10px;line-height:1.5;max-width:480px;margin-left:auto;margin-right:auto;}
+
+/* inspector quote block */
+.inspector{display:flex;gap:12px;align-items:flex-start;background:rgba(155,111,212,.08);border:1px solid var(--purple);border-radius:14px;padding:13px 15px;margin:6px 0 4px;}
+.inspector .insp-av{font-size:32px;flex-shrink:0;}
+.inspector .insp-txt{font-size:13.5px;line-height:1.5;font-style:italic;color:#e7d6ff;}
+.inspector .insp-who{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--purple);font-weight:800;font-style:normal;margin-bottom:4px;}
+
+/* restaurant reviews */
+.resto{margin:16px 0 4px;}
+.resto h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--copper-bright);margin-bottom:10px;text-align:center;}
+.guest{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;background:var(--steel-700);border:1px solid var(--steel-line);margin-bottom:7px;
+  opacity:0;transform:translateX(-14px);}
+.guest.in{animation:guestIn .45s ease forwards;}
+@keyframes guestIn{to{opacity:1;transform:translateX(0);}}
+.guest .g-av{font-size:24px;}
+.guest .g-meta{flex:1;}
+.guest .g-nm{font-weight:800;font-size:13px;}
+.guest .g-quote{font-size:11px;color:var(--cream-dim);font-style:italic;margin-top:1px;}
+.guest .g-stars{font-size:14px;letter-spacing:1px;color:var(--gold);white-space:nowrap;}
+
+.sec{margin-top:18px;border-top:1px solid var(--steel-line);padding-top:14px;}
+.sec h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--copper-bright);margin-bottom:7px;display:flex;align-items:center;gap:7px;}
+.sec p{font-size:13.5px;line-height:1.6;color:var(--cream);margin:0 0 6px;}
+.sec .prov{font-size:12.5px;color:var(--cream-dim);background:rgba(255,255,255,.03);border-left:3px solid var(--copper);padding:8px 12px;border-radius:0 8px 8px 0;line-height:1.5;}
+.real{font-size:12.5px;color:var(--cream-dim);background:rgba(52,179,160,.06);border-left:3px solid var(--teal);padding:8px 12px;border-radius:0 8px 8px 0;line-height:1.55;}
+
+/* timeline */
+.timeline{margin:16px 0 4px;border-top:1px solid var(--steel-line);padding-top:14px;}
+.timeline h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--copper-bright);margin-bottom:10px;}
+.tl-row{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;padding:5px 0;}
+.tl-date{font-family:"Courier New",monospace;color:#8295a2;min-width:96px;font-size:11px;padding-top:1px;}
+.tl-mark{font-weight:800;}
+.tl-good{color:var(--good);}.tl-warn{color:var(--warn);}.tl-bad{color:var(--bad);}
+
+.again-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.again-row button{flex:1;min-width:130px;padding:13px;border-radius:30px;font-weight:800;text-transform:uppercase;letter-spacing:1px;font-size:13px;}
+.again-primary{color:#1a120a;background:linear-gradient(180deg,#f6c969,#d68a36);}
+.again-ghost{color:var(--cream-dim);background:var(--steel-700);border:1px solid var(--steel-line);}
+
+/* recipe book */
+.rb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:560px){.rb-grid{grid-template-columns:1fr;}}
+.rb-card{background:var(--steel-700);border:1px solid var(--steel-line);border-radius:12px;padding:13px;transition:.15s;}
+.rb-card.locked{opacity:.5;filter:grayscale(.6);}
+.rb-card h5{font-size:13px;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:7px;}
+.rb-card .dish{font-size:10px;color:var(--copper-bright);letter-spacing:1px;text-transform:uppercase;margin-top:3px;}
+.rb-card .recipe-line{font-size:11px;color:var(--cream-dim);margin-top:6px;line-height:1.4;}
+.rb-card .stars-sm{font-size:13px;margin-top:6px;color:var(--gold);}
+.rb-card .lockmsg{font-size:10px;color:#7e8f9b;text-transform:uppercase;letter-spacing:1px;margin-top:6px;}
+.progress-line{font-size:11px;color:#8295a2;text-align:center;margin-bottom:14px;letter-spacing:1px;text-transform:uppercase;}
+
+/* CRISIS modal styling */
+.crisis-hero{text-align:center;padding:4px 0 10px;}
+.crisis-emoji{font-size:48px;animation:bob 1.4s ease-in-out infinite;}
+.crisis-title{font-family:"Arial Black",Impact,sans-serif;text-transform:uppercase;font-size:clamp(20px,4.5vw,30px);margin-top:6px;color:var(--vermilion-glow);}
+.crisis-desc{font-size:13.5px;color:var(--cream-dim);line-height:1.55;margin:8px auto 4px;max-width:460px;}
+.crisis-opts{display:flex;flex-direction:column;gap:9px;margin-top:14px;}
+.crisis-opt{text-align:left;padding:13px 15px;border-radius:12px;background:var(--steel-700);border:1px solid var(--steel-line);transition:.15s;}
+.crisis-opt:hover{border-color:var(--copper);transform:translateX(3px);}
+.crisis-opt .co-t{font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px;}
+.crisis-opt .co-d{font-size:11px;color:#9fb0bd;margin-top:3px;line-height:1.4;}
+
+/* flashes */
+#freezeflash{position:fixed;inset:0;z-index:130;background:radial-gradient(circle,rgba(150,210,255,.55),rgba(150,210,255,0) 60%);opacity:0;pointer-events:none;}
+#goldflash{position:fixed;inset:0;z-index:130;background:radial-gradient(circle,rgba(255,220,120,.5),rgba(255,220,120,0) 60%);opacity:0;pointer-events:none;}
+#smokeflash{position:fixed;inset:0;z-index:130;background:radial-gradient(circle,rgba(155,111,212,.5),rgba(40,30,55,.2) 60%);opacity:0;pointer-events:none;}
+
+.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7e8f9b;}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.001s !important;transition-duration:.05s !important;}}
+</style>
+</head>
+<body>
+
+<div id="boot">
+  <div class="boot-pot">🍲</div>
+  <h1>Cooking the<br>Indian Film Industry</h1>
+  <div class="tag">"One wrong ingredient can burn an entire industry."</div>
+  <div class="sub">Indian Film Industry Committee · Freeze date 25 May 2026</div>
+  <button class="start-btn" onclick="boot()">Enter the Kitchen</button>
+  <div class="boot-credits">Six ingredients are stocked. The rest are locked in the pantry — burn recipes and fuse stakeholders to discover them. The Michelin Inspector is already on their way. There is a hidden dish no committee in history has ever plated.</div>
+</div>
+
+<div id="top" style="display:none">
+  <div class="logo">🍲 IFI Kitchen</div>
+  <div class="crumb">Head Chef Console</div>
+  <div class="spacer"></div>
+  <div class="chip" id="ingChip">6 / 16 ingredients</div>
+  <div class="chip" id="recipesChip">0 / 9 dishes</div>
+  <button class="ghost-btn" id="muteBtn" onclick="toggleMute()">🔊 Sound on</button>
+  <button class="ghost-btn" onclick="openBook()">📖 Recipes</button>
+  <button class="ghost-btn" onclick="openBrief()">⚖️ Agenda</button>
+</div>
+
+<div id="stage" style="display:none">
+  <div class="panel" id="pantry">
+    <div class="panel-head"><span class="dot"></span><h3>The Pantry</h3><span class="kicker" id="pantryCount" style="margin-left:auto"></span></div>
+    <div class="scroll" id="pantryScroll"></div>
+    <div class="fuse-hint" id="fuseHint">🧪 <b>Fusion:</b> some stakeholders react when cooked together. Drop the right pair in the pot and watch the pantry grow.</div>
+  </div>
+
+  <div class="panel" id="kitchen">
+    <div class="panel-head"><span class="dot"></span><h3>The Pot</h3><span class="kicker" style="margin-left:auto" id="potCount">empty</span></div>
+    <div class="stove">
+      <div class="recipe-name" id="liveRecipe">Awaiting Ingredients</div>
+      <div class="recipe-sub" id="liveRecipeSub">drag stakeholders into the pot</div>
+      <div class="potwrap">
+        <canvas id="fx"></canvas>
+        <div id="potzone">
+          <svg class="pot-svg" id="potSvg" viewBox="0 0 260 240">
+            <g id="flameGroup">
+              <path class="flame" id="flame1" d="M130 230 C100 200 108 175 124 160 C120 185 138 188 138 168 C156 182 164 205 148 226 Z" fill="#e0492f"/>
+              <path class="flame" id="flame2" d="M130 230 C112 208 116 188 128 176 C126 194 140 196 140 182 C152 192 156 210 144 226 Z" fill="#f6a23a"/>
+              <path class="flame" id="flame3" d="M130 228 C122 214 124 200 131 192 C130 204 138 205 139 196 C146 204 147 216 138 224 Z" fill="#ffd86b"/>
+            </g>
+            <ellipse cx="130" cy="150" rx="92" ry="20" fill="#0c1116"/>
+            <rect x="38" y="92" width="184" height="62" rx="14" fill="url(#potgrad)"/>
+            <ellipse cx="130" cy="92" rx="92" ry="22" fill="#2a3742"/>
+            <ellipse id="broth" cx="130" cy="92" rx="80" ry="17" fill="#1c6f64"/>
+            <ellipse id="brothShine" cx="115" cy="88" rx="30" ry="6" fill="rgba(255,255,255,.12)"/>
+            <rect x="14" y="104" width="26" height="11" rx="5" fill="#394a59"/>
+            <rect x="220" y="104" width="26" height="11" rx="5" fill="#394a59"/>
+            <defs><linearGradient id="potgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46586a"/><stop offset="1" stop-color="#222e39"/></linearGradient></defs>
+          </svg>
+          <div class="drop-hint" id="dropHint">Drop ingredients <b>here</b></div>
+        </div>
+      </div>
+      <div class="in-pot" id="inPot"></div>
+      <div class="controls">
+        <div class="ctl">🔥 Heat<input type="range" min="0" max="100" value="45" class="heat-slider" id="heat" /></div>
+        <button class="clr-btn" onclick="emptyPot()">Empty Pot</button>
+        <button class="cook-btn" onclick="serve()">Serve the Dish ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="meters">
+    <div class="panel-head"><span class="dot"></span><h3>The Kitchen Dials</h3></div>
+    <div class="gauges">
+      <div class="gauge"><div class="g-ico">🔥</div><div class="g-val" id="gHeat">45</div><div class="g-lab">Heat</div></div>
+      <div class="gauge"><div class="g-ico">🏛️</div><div class="g-val" id="gPol">50</div><div class="g-lab">Pressure</div></div>
+      <div class="gauge"><div class="g-ico">⚖️</div><div class="g-val" id="gLegal">50</div><div class="g-lab">Legal °C</div></div>
+      <div class="gauge"><div class="g-ico">📣</div><div class="g-val" id="gMedia">40</div><div class="g-lab">Noise</div></div>
+    </div>
+    <div class="scroll" id="metersScroll"></div>
+    <div id="cctv">
+      <div class="cctv-head"><span class="rec"></span>Kitchen CCTV · Live</div>
+      <div class="log" id="cctvLog"></div>
+    </div>
+  </div>
+</div>
+
+<div id="ghost"></div>
+<div id="tip"></div>
+<div id="toasts"></div>
+<div id="host"><div class="avatar" id="hostAv">👨‍🍳</div><div class="bubble"><div class="who" id="hostWho">The Host</div><div id="hostMsg"></div></div></div>
+<div id="freezeflash"></div>
+<div id="goldflash"></div>
+<div id="smokeflash"></div>
+
+<div class="modal-bg" id="resultBg"><div class="modal">
+  <div class="modal-head"><h2>🍽️ The Critic's Table</h2><button class="close" onclick="closeModal('resultBg')">✕</button></div>
+  <div class="modal-body" id="resultBody"></div>
+</div></div>
+
+<div class="modal-bg" id="bookBg"><div class="modal">
+  <div class="modal-head"><h2>📖 The Recipe Book</h2><button class="close" onclick="closeModal('bookBg')">✕</button></div>
+  <div class="modal-body"><div class="progress-line" id="bookProgress"></div><div class="rb-grid" id="bookGrid"></div></div>
+</div></div>
+
+<div class="modal-bg" id="briefBg"><div class="modal">
+  <div class="modal-head"><h2>⚖️ The Agenda On The Stove</h2><button class="close" onclick="closeModal('briefBg')">✕</button></div>
+  <div class="modal-body" id="briefBody"></div>
+</div></div>
+
+<div class="modal-bg" id="crisisBg"><div class="modal">
+  <div class="modal-head"><h2>🚨 Kitchen Crisis</h2></div>
+  <div class="modal-body" id="crisisBody"></div>
+</div></div>
+
+<script>
+/* ====================== AUDIO ENGINE (synth, offline) ====================== */
+const Audio2={ctx:null,muted:JSON.parse(localStorage.getItem("ifi_muted")||"false"),master:null};
+function audioInit(){
+  if(Audio2.ctx)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    Audio2.ctx=new AC();
+    Audio2.master=Audio2.ctx.createGain();
+    Audio2.master.gain.value=Audio2.muted?0:0.5;
+    Audio2.master.connect(Audio2.ctx.destination);
+  }catch(e){Audio2.ctx=null;}
+}
+function tone(freq,dur,type,vol,when,glideTo){
+  if(!Audio2.ctx||Audio2.muted)return;
+  const t=Audio2.ctx.currentTime+(when||0);
+  const o=Audio2.ctx.createOscillator(),g=Audio2.ctx.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  if(glideTo)o.frequency.exponentialRampToValueAtTime(glideTo,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.3,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(Audio2.master);o.start(t);o.stop(t+dur+0.02);
+}
+function noise(dur,vol,when){
+  if(!Audio2.ctx||Audio2.muted)return;
+  const t=Audio2.ctx.currentTime+(when||0);
+  const n=Math.floor(Audio2.ctx.sampleRate*dur),buf=Audio2.ctx.createBuffer(1,n,Audio2.ctx.sampleRate),data=buf.getChannelData(0);
+  for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);
+  const src=Audio2.ctx.createBufferSource();src.buffer=buf;
+  const g=Audio2.ctx.createGain();g.gain.value=vol||0.2;
+  const f=Audio2.ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=1400;
+  src.connect(f);f.connect(g);g.connect(Audio2.master);src.start(t);
+}
+const SFX={
+  drop(){tone(420,0.12,"sine",0.22);tone(630,0.10,"sine",0.12,0.02);},
+  blip(){tone(880,0.05,"square",0.10);},
+  fusion(){[523,659,784,1047].forEach((f,i)=>tone(f,0.5,"triangle",0.22,i*0.09));noise(0.5,0.12);},
+  freeze(){tone(900,0.7,"sine",0.18,0,180);},
+  gold(){[659,784,988,1319].forEach((f,i)=>tone(f,0.6,"sine",0.18,i*0.07));},
+  alarm(){[0,0.18,0.36].forEach(d=>{tone(720,0.13,"sawtooth",0.16,d);tone(540,0.13,"sawtooth",0.14,d+0.06);});},
+  boil(){noise(0.4,0.16);tone(120,0.4,"sawtooth",0.10);},
+  money(){[1047,1319,1568].forEach((f,i)=>tone(f,0.18,"sine",0.10,i*0.05));},
+  serveGood(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,0.5,"triangle",0.2,i*0.08));},
+  serveBad(){tone(330,0.5,"sawtooth",0.2,0,90);noise(0.4,0.14);},
+  impossible(){[523,659,784,1047,1319,1568,2093].forEach((f,i)=>tone(f,0.8,"sine",0.18,i*0.1));},
+  tick(){tone(1200,0.03,"square",0.06);},
+};
+function toggleMute(){
+  Audio2.muted=!Audio2.muted;localStorage.setItem("ifi_muted",JSON.stringify(Audio2.muted));
+  if(Audio2.master)Audio2.master.gain.value=Audio2.muted?0:0.5;
+  const b=document.getElementById("muteBtn");if(b)b.textContent=Audio2.muted?"🔇 Sound off":"🔊 Sound on";
+}
+
+/* ====================== NATURAL CRISIS CADENCE ====================== */
+/* No modes, no clock. Crises simply emerge from the kitchen over time. */
+const CRISIS_MIN_MS=34000; // earliest a crisis can re-appear
+
+/* ====================== METER META ====================== */
+const M=["stability","sentiment","legalRisk","financial","freedom","welfare","confidence","media"];
+const METER_META={
+  stability:{name:"Industry Stability",good:"high",ico:"🏗️"},
+  sentiment:{name:"Public Sentiment",good:"high",ico:"❤️"},
+  legalRisk:{name:"Legal Risk",good:"low",ico:"⚖️"},
+  financial:{name:"Financial Health",good:"high",ico:"💰"},
+  freedom:{name:"Freedom of Profession",good:"high",ico:"🕊️"},
+  welfare:{name:"Worker Welfare",good:"high",ico:"🛠️"},
+  confidence:{name:"Producer Confidence",good:"high",ico:"🎬"},
+  media:{name:"Media Pressure",good:"low",ico:"📣"},
+};
+
+/* ====================== INGREDIENTS ======================
+   start:true = stocked from the beginning (6 of them).
+   secret:true = born only from fusion.
+   ======================================================== */
+const ING={
+  FWICE:{ico:"🛡️",role:"Labour Federation",start:true,
+    desc:"Protects workers with admirable dedication and occasionally the subtlety of a wrecking ball.",
+    stats:{"Labour Protection":9,"Legal Authority":6,"Political Influence":8,"Producer Trust":3},
+    d:{stability:-3,sentiment:2,legalRisk:6,financial:-2,freedom:-7,welfare:7,confidence:-5,media:4}},
+  Producers:{ico:"🎬",role:"Capital & Glamour",start:true,
+    desc:"Adds investment and glamour. May cause allergic reactions in labour unions.",
+    stats:{"Capital":9,"Risk Appetite":7,"Worker Empathy":3,"Market Power":8},
+    d:{stability:2,sentiment:-1,legalRisk:1,financial:8,freedom:3,welfare:-4,confidence:9,media:1}},
+  Judiciary:{ico:"⚖️",role:"The Courts",start:true,
+    desc:"Excellent for fixing burnt dishes. Not recommended as a primary seasoning.",
+    stats:{"Authority":9,"Speed":3,"Fairness":8,"Reach":7},
+    d:{stability:5,sentiment:1,legalRisk:-8,financial:-1,freedom:6,welfare:2,confidence:1,media:-1}},
+  Constitution:{ico:"📜",role:"Article 19(1)(g)",start:true,
+    desc:"The base stock. Quietly holds every other flavour together.",
+    stats:{"Right to Profession":10,"Equality":9,"Reasonableness":8,"Supremacy":10},
+    d:{stability:8,sentiment:3,legalRisk:-7,financial:2,freedom:10,welfare:3,confidence:4,media:-2}},
+  Contracts:{ico:"📝",role:"Binding Agreements",start:true,
+    desc:"The salt. Forget it and the entire dish loses its meaning.",
+    stats:{"Enforceability":8,"Clarity":7,"Dispute Source":6,"Trust":6},
+    d:{stability:5,sentiment:1,legalRisk:-4,financial:3,freedom:4,welfare:2,confidence:6,media:-1}},
+  Media:{ico:"📣",role:"Prime-Time Heat",start:true,
+    desc:"Use sparingly. Excess quantities produce prime-time shouting.",
+    stats:{"Amplification":9,"Accuracy":4,"Speed":8,"Sensation":9},
+    d:{stability:-3,sentiment:-2,legalRisk:1,financial:0,freedom:0,welfare:0,confidence:-3,media:10}},
+
+  CINTAA:{ico:"🎭",role:"Artists' Association",
+    desc:"Speaks for actors with great feeling. Occasionally for itself.",
+    stats:{"Labour Protection":7,"Legal Authority":4,"Political Influence":5,"Producer Trust":5},
+    d:{stability:1,sentiment:2,legalRisk:2,financial:0,freedom:-3,welfare:5,confidence:-1,media:2}},
+  Actors:{ico:"⭐",role:"The Talent",
+    desc:"Draws crowds and headlines. Best when not left unsupervised near a microphone.",
+    stats:{"Star Power":9,"Public Reach":8,"Bargaining":5,"Volatility":6},
+    d:{stability:0,sentiment:5,legalRisk:0,financial:4,freedom:2,welfare:1,confidence:2,media:5}},
+  Technicians:{ico:"🔧",role:"The Daily Wage",
+    desc:"The backbone nobody photographs. Disappears first when the budget burns.",
+    stats:{"Skill":8,"Vulnerability":8,"Numbers":9,"Bargaining":3},
+    d:{stability:2,sentiment:3,legalRisk:1,financial:1,freedom:0,welfare:8,confidence:1,media:0}},
+  Government:{ico:"🏛️",role:"The State",
+    desc:"Best added only when the kitchen is already on fire.",
+    stats:{"Policy Power":8,"Speed":2,"Predictability":4,"Heavy Hand":7},
+    d:{stability:3,sentiment:0,legalRisk:-2,financial:1,freedom:2,welfare:2,confidence:0,media:3}},
+  "Labour Rights":{ico:"✊",role:"Worker Dignity",
+    desc:"Warm and nourishing. Technicians cheer; producers reach for antacids.",
+    stats:{"Fair Wage":8,"Job Security":7,"Right to Organise":9,"Bargaining":7},
+    d:{stability:3,sentiment:6,legalRisk:1,financial:-1,freedom:1,welfare:9,confidence:-3,media:1}},
+  "Competition Law":{ico:"📊",role:"Anti-Monopoly",
+    desc:"The acid that cuts through cartel grease. Both unions and producers fear it.",
+    stats:{"Anti-Cartel":9,"Market Freedom":8,"Enforcement":5,"Deterrence":7},
+    d:{stability:2,sentiment:2,legalRisk:-3,financial:2,freedom:8,welfare:1,confidence:3,media:1}},
+  "OTT Platforms":{ico:"📺",role:"Streaming Disruptors",
+    desc:"New-age stock. Reroutes power away from old gatekeepers, including unions.",
+    stats:{"Reach":9,"Independence":8,"Capital":7,"Union Friction":6},
+    d:{stability:1,sentiment:3,legalRisk:1,financial:6,freedom:6,welfare:1,confidence:4,media:2}},
+  Insurance:{ico:"🧯",role:"Risk Cushion",
+    desc:"Bland alone, but stops a small fire from becoming an industry-wide blaze.",
+    stats:{"Coverage":8,"Stability":8,"Cost":5,"Trust":6},
+    d:{stability:6,sentiment:1,legalRisk:-3,financial:3,freedom:1,welfare:4,confidence:5,media:-1}},
+
+  /* ---- SECRET fusion-born ingredients ---- */
+  "Breaking News":{ico:"🧨",role:"Manufactured Outrage",secret:true,
+    desc:"Born when FWICE, Judiciary and Media collide. Four panels are now debating a clause none of them have read.",
+    stats:{"Virality":10,"Nuance":1,"Half-Life":2,"Damage":9},
+    d:{stability:-6,sentiment:-4,legalRisk:3,financial:-3,freedom:-1,welfare:-1,confidence:-6,media:12}},
+  "Independent Tribunal":{ico:"🕊️",role:"Neutral Arbiter",secret:true,
+    desc:"Born when Government meets Constitution. The grown-up in the room nobody invited but everybody needed.",
+    stats:{"Neutrality":10,"Due Process":9,"Speed":6,"Legitimacy":9},
+    d:{stability:7,sentiment:3,legalRisk:-9,financial:2,freedom:7,welfare:4,confidence:6,media:-2}},
+  "Cartel Whisper":{ico:"🤫",role:"The Quiet Blacklist",secret:true,
+    desc:"Born when Producers and FWICE simmer together. No memo exists. Somehow nobody gets hired.",
+    stats:{"Coordination":9,"Deniability":10,"Coercion":8,"Paper Trail":0},
+    d:{stability:-4,sentiment:-3,legalRisk:8,financial:2,freedom:-9,welfare:-4,confidence:1,media:2}},
+};
+
+/* fusion rules: required ingredient sets (each must be present >=1) -> born id */
+const FUSIONS=[
+  {need:["FWICE","Judiciary","Media"],born:"Breaking News",
+    line:"FWICE + Judiciary + Media curdled into a media storm."},
+  {need:["Government","Constitution"],born:"Independent Tribunal",
+    line:"Government + Constitution distilled into a neutral arbiter."},
+  {need:["Producers","FWICE"],born:"Cartel Whisper",
+    line:"Producers + FWICE quietly congealed into an unspoken blacklist."},
+];
+
+/* ====================== RECIPES ====================== */
+const RECIPES=[
+  {id:"union_monopoly",name:"Union Monopoly",dish:"🍛 Collective Bargaining Biryani",ico:"🛡️",
+    match:c=>(c.FWICE||0)>=3 && (c.FWICE||0)>(c.Producers||0)+(c.Judiciary||0)+(c.Constitution||0),
+    line:"3+ FWICE, unchecked by courts or capital.",
+    michelin:"Bold, salty, overpowering. The labour stock drowns every other flavour. A ban-happy kitchen where one federation decides who may ever cook again.",
+    legal:"A trade body that can blacklist an individual across an entire industry exercises power that looks less like a union and more like a private licensing regime. When the right to work is switched off by a non-state body over a billing dispute, 'collective bargaining' has quietly become 'private punishment'.",
+    prov:"Article 19(1)(g) — the right to practise any profession — is curdling here. A blanket non-cooperation ban is a restraint the affected person never agreed to and cannot appeal within the body itself.",
+    crisis:"A producer is 'non-cooperated' industry-wide after a payment dispute. No unit will hire them. The dispute was civil; the punishment is total.",
+    economy:"Capital flees uncertainty. When membership bodies can end careers, investors price in a 'union risk premium' and budgets balloon.",
+    real:"Echoes real CCI scrutiny of film bodies: coordinated 'no-work' calls by film associations have been found to amount to anti-competitive conduct under the Competition Act, 2002.",
+    policy:"Separate dispute-resolution from membership discipline. A contractual default belongs in arbitration or civil court — not on an industry-wide blacklist."},
+
+  {id:"producer_cartel",name:"Producer Cartel",dish:"🫕 Producer Pilaf",ico:"🎬",
+    match:c=>((c.Producers||0)+(c.Investors||0)+(c["Cartel Whisper"]||0))>=3 && ((c.Producers||0)+(c.Investors||0)+(c["Cartel Whisper"]||0))>((c.FWICE||0)+(c["Labour Rights"]||0)+(c.Technicians||0)),
+    line:"Capital dominant; labour outvoted.",
+    michelin:"Rich, glossy, faintly indigestible. Money floods the plate while the technicians quietly vanish from the kitchen. Glamour on top, hunger underneath.",
+    legal:"When producers coordinate to suppress wages or freeze out dissenting workers, the same anti-blacklist logic applies in reverse. Concentrated buyer power can be just as coercive as union power.",
+    prov:"Equality before the law (Article 14) and freedom of profession cut both ways: neither capital nor labour may privately revoke another's right to earn a living.",
+    crisis:"Studios informally agree not to hire technicians who unionised. No memo exists, but no one gets work.",
+    economy:"Short-term margins rise; the talent pipeline collapses as skilled crews leave for sectors that pay and protect them.",
+    real:"Mirrors antitrust concern with 'no-poach' and concerted refusal-to-deal arrangements, treated as serious horizontal restraints.",
+    policy:"Apply Competition Law symmetrically. Cartels of capital deserve the same scrutiny as cartels of labour."},
+
+  {id:"judicial_supremacy",name:"Judicial Supremacy",dish:"🍜 Judicial Jalfrezi",ico:"⚖️",
+    match:c=>(c.Judiciary||0)>=3 && (c.Judiciary||0)>(c.Contracts||0)+(c["Independent Tribunal"]||0),
+    line:"Courts run the kitchen.",
+    michelin:"Precise, fair, and ice-cold. Everything freezes the moment the judiciary takes over seasoning. Justice arrives — eventually, after the dish has gone cold.",
+    legal:"Courts are the right venue to test whether a ban is a 'reasonable restriction'. But routing every contractual spat through litigation paralyses an industry that runs on speed and reputation.",
+    prov:"Reasonable-restriction review under Article 19(6): a restriction on the right to work must be proportionate, fair and not arbitrary. Courts can strike down a disproportionate ban — but cannot run day-to-day labour relations.",
+    crisis:"Every dispute becomes a writ petition. Productions stall for years awaiting interim orders.",
+    economy:"Legal certainty improves, but delay-cost soars. Films sit frozen on dockets while crews go unpaid.",
+    real:"Indian courts have repeatedly held that a person cannot be deprived of livelihood through arbitrary private action without due process.",
+    policy:"Keep courts as the backstop, not the kitchen. Fast-track arbitration first; judicial review for proportionality second."},
+
+  {id:"worker_revolution",name:"Worker Revolution",dish:"🌮 Due Process Tacos",ico:"✊",
+    match:c=>((c["Labour Rights"]||0)+(c.Technicians||0))>=3 && ((c["Labour Rights"]||0)+(c.Technicians||0))>((c.Producers||0)+(c.Investors||0)),
+    line:"Welfare-forward; capital nervous.",
+    michelin:"Warm, hearty, genuinely moving. Worker welfare is the soul of the dish — though the producers eye the bill with visible alarm. Heart over balance sheet.",
+    legal:"Strong labour rights are constitutionally encouraged. But the right to organise does not include the right to impose industry-wide exile on a non-member who simply disagreed on money.",
+    prov:"Directive Principles (Articles 39 & 43) push the State toward fair wages and dignity — but they guide policy; they cannot override a fundamental right to profession.",
+    crisis:"A wave of strikes wins protections, then a union uses its new leverage to ban a dissenting member for life.",
+    economy:"Welfare gains stabilise the workforce; investor confidence wobbles until the rules are made predictable.",
+    real:"Reflects the genuine vulnerability of daily-wage film technicians, whose livelihoods can collapse overnight when work is withheld.",
+    policy:"Protect the right to organise AND the right to dissent. Welfare and due process are not opposites."},
+
+  {id:"market_collapse",name:"Market Collapse",dish:"🔥 Burnt Offering",ico:"💥",
+    match:c=>false,
+    line:"Everything burned at once.",
+    michelin:"Inedible. Too many cooks, too much heat, no binding agreements. The kitchen is on fire and the critics have left the building.",
+    legal:"With no enforceable contracts and competing bans flying in every direction, there is no rule of law left to apply — only raw power deciding who works.",
+    prov:"The constitutional nightmare: private bodies wielding state-like power to extinguish livelihoods, with no Article 19(6) proportionality test, no Article 14 equality, and no remedy.",
+    crisis:"Unions, producers and courts all claim final say. Productions halt nationwide. Nobody can lawfully be hired or fired.",
+    economy:"Total freeze. Investors exit, OTT capital reroutes abroad, and tens of thousands of daily-wage workers lose income overnight.",
+    real:"Industry-wide shutdowns over governance disputes are not hypothetical — film bodies have called blanket non-cooperation strikes that paralysed schedules.",
+    policy:"Rebuild from the base stock: enforceable contracts, a neutral arbitrator, and a clear rule that no private body may ban anyone from the whole industry."},
+
+  {id:"independent_arbitration",name:"Independent Arbitration",dish:"🥣 Arbitration Soup",ico:"🤝",
+    match:c=>((c.Contracts||0)>=1 && (c.Constitution||0)>=1 && (c["Competition Law"]||0)>=1 && (c.Judiciary||0)<=2) || (c["Independent Tribunal"]||0)>=1 && (c.Contracts||0)>=1,
+    line:"Contracts + Constitution + Competition Law, courts as backstop. (Or the Independent Tribunal itself.)",
+    michelin:"Five stars. The ideal dish. Disputes resolved by a neutral arbitrator, the Constitution holding the base, and no single body able to ban anyone from earning a living. Balanced, fair, quietly brilliant.",
+    legal:"The answer to the agenda: trade bodies may discipline their own membership and bargain collectively, but they may NOT exercise industry-wide banishment over a private contractual dispute. That power belongs to neutral arbitration and, ultimately, the courts.",
+    prov:"Article 19(1)(g) guarantees the right to profession; Article 19(6) allows only reasonable, proportionate restrictions. A neutral arbitral mechanism satisfies due process; a self-appointed industry ban does not.",
+    crisis:"A standing arbitration panel — industry, worker and independent members — hears disputes within weeks. Membership discipline is decoupled from the right to work.",
+    economy:"Confidence returns. Predictable dispute-resolution lowers the risk premium, capital flows back, and workers keep both protections and livelihoods.",
+    real:"Tracks the CCI's consistent position that concerted 'no-work' bans by film associations violate the Competition Act, and the principle that livelihood cannot be revoked by private fiat.",
+    policy:"Codify it: (1) no industry-wide ban for contractual disputes; (2) mandatory neutral arbitration; (3) membership discipline ≠ professional death sentence."},
+
+  {id:"healthy_industry",name:"Healthy Industry",dish:"🍜 Freedom Noodles",ico:"🌿",
+    match:c=>false,
+    line:"Broad balance, slightly uneven seasoning.",
+    michelin:"Excellent constitutional flavour. A slight excess of one institution keeps it from perfection, but every stakeholder gets a seat at the table. Recommended with independent arbitration.",
+    legal:"A workable settlement: bodies bargain, contracts bind, courts supervise, and no one is exiled from the industry by private decree.",
+    prov:"Balances Article 19(1)(g) freedom with Article 19(6) reasonable restriction — restrictions exist, but they are proportionate and reviewable.",
+    crisis:"Most disputes settle through negotiation; the rare blanket-ban attempt is struck down on review.",
+    economy:"Steady growth. Predictable rules keep both investors and technicians in the kitchen.",
+    real:"Reflects the direction Indian competition and constitutional jurisprudence has nudged the industry: collective action is fine, collective punishment of livelihoods is not.",
+    policy:"Lock in the gains with a written code of conduct and a permanent grievance mechanism."},
+
+  {id:"balanced_industry",name:"Balanced Industry",dish:"🍛 Constitutional Curry",ico:"⚖️",
+    match:c=>false,
+    line:"All metrics near harmony.",
+    michelin:"Excellent constitutional flavour. Slight excess of judicial oversight. Recommended with independent arbitration.",
+    legal:"The textbook outcome the committee should aim for: every stakeholder constrained, none omnipotent, the right to work intact.",
+    prov:"Every relevant provision in tune — 19(1)(g) freedom, 19(6) proportionality, Article 14 equality, and the Competition Act all pulling the same direction.",
+    crisis:"The blanket-ban question is resolved cleanly — trade bodies cannot ban individuals from the whole industry over a contractual dispute.",
+    economy:"Optimal. Confidence, welfare and financial health all hold above the line together.",
+    real:"The aspirational synthesis of India's labour, constitutional and competition frameworks operating in harmony.",
+    policy:"Maintain the balance: review the code annually, keep arbitration neutral, keep the courts as backstop."},
+
+  {id:"impossible",name:"The Impossible Recipe",dish:"✨ Theoretically Inedible Perfection",ico:"✨",
+    match:c=>false, hidden:true,
+    line:"Every single meter above 95. Believed unachievable.",
+    michelin:"Six stars on a five-star scale. Every stakeholder satisfied simultaneously — labour, capital, courts, public, and press, all smiling at the same table. The critic has fainted.",
+    legal:"You have resolved the agenda so completely that the question dissolves: when livelihoods are protected, disputes are arbitrated, and no body holds banishment power, there is simply nothing left to litigate.",
+    prov:"A flawless reading of Article 19: maximal freedom of profession (19(1)(g)) with only the gentlest, most reasonable restrictions (19(6)), perfect Article 14 equality, and competition law humming in the background.",
+    crisis:"Committee adjourns early. There is no crisis. The minute-taker has nothing to write and goes home.",
+    economy:"Every line green. Economists are reviewing your methodology with suspicion and quiet envy.",
+    real:"No real stakeholder meeting in recorded history has achieved this. Scientists are reviewing your kitchen.",
+    policy:"Frame this recipe. Then admit, quietly, that reality will require compromise — and that the compromise is still Independent Arbitration."},
+];
+
+/* ====================== INSPECTOR + HOST LINES ====================== */
+const INSPECTORS=[
+  {av:"🧐",who:"The Michelin Inspector"},
+  {av:"👩‍🍳",who:"The Inspector"},
+];
+function inspectorLine(){
+  const m=meters;
+  const L=[];
+  if(m.welfare>70 && m.confidence<35) L.push("Interesting. You protected labour rights while setting producer confidence quietly on fire. A bold pairing — courageous, possibly uninsurable.");
+  if(m.freedom<35) L.push("Your dish bans more people than it employs. Bold. The right to a profession appears to have been left off the menu entirely.");
+  if(m.legalRisk>70) L.push("I detect three scoops of institutional overreach where the recipe called for none. The aftertaste is a writ petition.");
+  if(m.media>75) L.push("Heavily over-seasoned with media. Four television panels are now debating a clause none of the participants have read.");
+  if(m.stability>70 && m.legalRisk<35 && m.freedom>70) L.push("Your Constitution was beautifully seasoned, and you resisted the urge to drown it. Restraint is the rarest spice in this kitchen.");
+  if(m.financial>75 && m.welfare<35) L.push("Rich. Glossy. Faintly inedible. The garnish is glamour; the main course is missing its technicians.");
+  if(L.length===0) L.push("Competent. Edible. Forgettable. You have cooked a committee that will form a sub-committee to discuss forming a committee.");
+  return L[Math.floor(Math.random()*L.length)];
+}
+
+/* short live host quips, fired on certain actions */
+const HOST={av:"👨‍🍳",who:"The Cooking Show Host"};
+function hostSay(msg){
+  HOST.lastMsg=msg;
+  document.getElementById("hostAv").textContent=HOST.av;
+  document.getElementById("hostWho").textContent=HOST.who;
+  document.getElementById("hostMsg").textContent=msg;
+  const h=document.getElementById("host");h.classList.add("show");
+  clearTimeout(HOST.t);HOST.t=setTimeout(()=>h.classList.remove("show"),5200);
+}
+
+/* ====================== STATE ====================== */
+let counts={},order=[];
+let unlocked=JSON.parse(localStorage.getItem("ifi_unlocked_v2")||"{}");
+let discovered=JSON.parse(localStorage.getItem("ifi_disc_v2")||"{}"); // secret ingredients found
+let baseMeters={stability:55,sentiment:50,legalRisk:50,financial:55,freedom:55,welfare:50,confidence:55,media:40};
+let meters={...baseMeters};
+let heatVal=45;
+let offlineMeters={}; // crisis: some meters hidden
+let crisisActive=false, crisisTimer=null, actionsSinceCrisis=0;
+
+/* ====================== BOOT ====================== */
+function boot(){
+  audioInit();
+  if(Audio2.ctx&&Audio2.ctx.state==="suspended")Audio2.ctx.resume();
+  document.getElementById("muteBtn").textContent=Audio2.muted?"🔇 Sound off":"🔊 Sound on";
+  document.getElementById("boot").classList.add("gone");
+  document.getElementById("top").style.display="flex";
+  document.getElementById("stage").style.display="grid";
+  buildPantry();buildMeters();recalc();sizeCanvas();loop();
+  updateChips();
+  cctv("Kitchen opened. Head Chef on duty.","");
+  SFX.serveGood();
+  setTimeout(()=>hostSay("Welcome to the kitchen, Chef. You have six ingredients. The pantry... grows. Try fusing things that hate each other — and mind the Inspector."),900);
+  scheduleCrisis();
+}
+
+/* ====================== PANTRY ====================== */
+function isVisible(key){ const it=ING[key]; if(it.start)return true; if(it.secret)return !!discovered[key]; return !!discovered[key]; }
+function buildPantry(){
+  const s=document.getElementById("pantryScroll");s.innerHTML="";
+  for(const k in ING){
+    const it=ING[k];
+    const el=document.createElement("div");el.dataset.key=k;
+    const vis=isVisible(k);
+    el.className="ing"+(vis?"":" locked")+(it.secret&&vis?" secret":"");
+    el.innerHTML=`<span class="qty">0</span><div class="ico">${it.ico}</div><div class="nm">${k}</div><div class="role">${it.role}</div>`;
+    if(vis){
+      el.addEventListener("pointerdown",startDrag);
+      el.addEventListener("pointerenter",e=>showTip(e,k));
+      el.addEventListener("pointermove",moveTip);
+      el.addEventListener("pointerleave",hideTip);
+    }
+    s.appendChild(el);
+  }
+  const visN=Object.keys(ING).filter(isVisible).length;
+  document.getElementById("pantryCount").textContent=visN+"/"+Object.keys(ING).length+" unlocked";
+}
+function unlockIngredient(key){
+  if(discovered[key])return false;
+  discovered[key]=1;localStorage.setItem("ifi_disc_v2",JSON.stringify(discovered));
+  buildPantry();updateChips();
+  // animate the new card
+  setTimeout(()=>{const c=document.querySelector('.ing[data-key="'+CSS.escape(key)+'"]');if(c)c.classList.add("justborn");},30);
+  return true;
+}
+
+/* ====================== DRAG ====================== */
+let drag=null;
+function startDrag(e){
+  const key=e.currentTarget.dataset.key,card=e.currentTarget;
+  drag={key,card,moved:false,startX:e.clientX,startY:e.clientY};
+  card.setPointerCapture(e.pointerId);
+  const g=document.getElementById("ghost");g.textContent=ING[key].ico;g.style.display="block";
+  g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";hideTip();
+  window.addEventListener("pointermove",onDrag);window.addEventListener("pointerup",endDrag);
+}
+function onDrag(e){
+  if(!drag)return;
+  const dx=Math.abs(e.clientX-drag.startX),dy=Math.abs(e.clientY-drag.startY);
+  if(dx+dy>6){drag.moved=true;drag.card.classList.add("dragging");}
+  const g=document.getElementById("ghost");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";
+  const pz=document.getElementById("potzone"),r=pz.getBoundingClientRect();
+  pz.classList.toggle("over",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom);
+}
+function endDrag(e){
+  if(!drag)return;
+  const pz=document.getElementById("potzone"),r=pz.getBoundingClientRect();
+  const over=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;
+  if(over||!drag.moved)addIngredient(drag.key);
+  document.getElementById("ghost").style.display="none";drag.card.classList.remove("dragging");pz.classList.remove("over");
+  window.removeEventListener("pointermove",onDrag);window.removeEventListener("pointerup",endDrag);drag=null;
+}
+
+/* ====================== ADD / REMOVE ====================== */
+function addIngredient(key){
+  counts[key]=(counts[key]||0)+1;order.push(key);
+  SFX.drop();
+  const card=document.querySelector('.ing[data-key="'+CSS.escape(key)+'"]');
+  if(card){const q=card.querySelector(".qty");q.textContent=counts[key];card.classList.add("has-qty");card.style.transform="scale(1.08)";setTimeout(()=>card.style.transform="",120);}
+  splash(key);
+  cctv(key+" added.","");
+  reactions(key);
+  checkFusions();
+  recalc();renderPills();
+  document.getElementById("dropHint").style.opacity="0";
+  actionsSinceCrisis++;
+}
+function removeOne(key){
+  if(!counts[key])return;
+  counts[key]--;const idx=order.lastIndexOf(key);if(idx>=0)order.splice(idx,1);
+  if(counts[key]<=0)delete counts[key];
+  const card=document.querySelector('.ing[data-key="'+CSS.escape(key)+'"]');
+  if(card){const q=card.querySelector(".qty");q.textContent=counts[key]||0;if(!counts[key])card.classList.remove("has-qty");}
+  cctv(key+" removed.","");recalc();renderPills();
+}
+function emptyPot(){
+  counts={};order=[];
+  document.querySelectorAll(".ing").forEach(c=>{c.classList.remove("has-qty");const q=c.querySelector(".qty");if(q)q.textContent="0";});
+  recalc();renderPills();document.getElementById("dropHint").style.opacity="1";
+  cctv("Pot emptied. Fresh start.","");
+}
+function renderPills(){
+  const ip=document.getElementById("inPot");ip.innerHTML="";const seen={};
+  for(const k of order){if(seen[k])continue;seen[k]=1;
+    const p=document.createElement("span");p.className="pill";
+    p.innerHTML=`${ING[k].ico} ${k}${counts[k]>1?` ×${counts[k]}`:""} <span class="x" onclick="removeOne('${k.replace(/'/g,"\\'")}')">✕</span>`;
+    ip.appendChild(p);}
+  document.getElementById("potCount").textContent=order.length?`${order.length} in pot`:"empty";
+}
+
+/* ====================== FUSION ENGINE ====================== */
+let firedFusions={};
+function checkFusions(){
+  for(const f of FUSIONS){
+    const ok=f.need.every(n=>(counts[n]||0)>=1);
+    const sig=f.born;
+    if(ok && !firedFusions[sig+"_"+order.length]){
+      // only fire once per "presence" — guard so it triggers on the completing drop
+      if(firedFusions["active_"+sig])continue;
+      firedFusions["active_"+sig]=true;
+      doFusion(f);
+    }
+    if(!ok){firedFusions["active_"+sig]=false;}
+  }
+}
+function doFusion(f){
+  smokeFlash();
+  SFX.fusion();
+  emit("char",22,{char:"💨",size:16,vy:-2.2});
+  emit("spark",26,{color:"#c4a9e6"});
+  const wasNew=unlockIngredient(f.born);
+  cctv("FUSION — "+f.born+" created!","good");
+  toast("🧪",`Fusion! <b>${f.born}</b> ${ING[f.born].ico} discovered — ${f.line}`,"secret");
+  hostSay(`Did you see that?! ${f.need.join(" + ")} just collapsed into ${ING[f.born].ico} ${f.born}. The pantry is alive, Chef.`);
+}
+
+/* ====================== METER MATH ====================== */
+function recalc(){
+  const m={...baseMeters};
+  for(const k in counts){
+    const d=ING[k].d,q=counts[k];const scale=q<=2?q:2+(q-2)*0.6;
+    for(const key of M)m[key]+=(d[key]||0)*scale;
+  }
+  const h=heatVal,heatHot=(h-50)/50;
+  m.legalRisk+=heatHot*10;m.media+=heatHot*8;m.stability-=Math.abs(heatHot)*6;
+  m.sentiment+=(h<50?(50-h)*0.12:-(h-50)*0.06);
+  for(const key of M)m[key]=Math.max(0,Math.min(100,Math.round(m[key])));
+  meters=m;paintMeters();updateLiveRecipe();updatePot();
+}
+function buildMeters(){
+  const s=document.getElementById("metersScroll");s.innerHTML="";
+  for(const key of M){const meta=METER_META[key];
+    const el=document.createElement("div");el.className="meter";el.dataset.k=key;
+    el.innerHTML=`<div class="lab"><span class="name">${meta.ico} ${meta.name}</span><span class="val">50</span></div><div class="bar"><div class="fill"></div></div>`;
+    s.appendChild(el);}
+}
+function colorFor(key,val){const good=METER_META[key].good;let q=good==="high"?val:100-val;
+  if(q>=66)return "linear-gradient(90deg,var(--teal-deep),var(--teal))";
+  if(q>=40)return "linear-gradient(90deg,var(--gold-deep),var(--gold))";
+  return "linear-gradient(90deg,#7a2417,var(--vermilion))";}
+function paintMeters(){
+  document.querySelectorAll(".meter").forEach(el=>{
+    const k=el.dataset.k,v=meters[k],fill=el.querySelector(".fill"),bar=el.querySelector(".bar");
+    fill.style.width=v+"%";fill.style.background=colorFor(k,v);
+    bar.classList.toggle("hidden-meter",!!offlineMeters[k]);
+    const vs=el.querySelector(".val");vs.textContent=offlineMeters[k]?"--":v;
+    const good=METER_META[k].good;let q=good==="high"?v:100-v;
+    vs.style.color=q>=66?"var(--good)":q>=40?"var(--warn)":"var(--bad)";
+  });
+  document.getElementById("gHeat").textContent=heatVal;
+  document.getElementById("gPol").textContent=Math.min(100,Math.round((heatVal*0.5)+(meters.media*0.3)+((counts.Government||0)+(counts.FWICE||0))*4));
+  document.getElementById("gLegal").textContent=meters.legalRisk;
+  document.getElementById("gMedia").textContent=meters.media;
+}
+function updateLiveRecipe(){
+  const n=order.length,t=document.getElementById("liveRecipe"),sub=document.getElementById("liveRecipeSub");
+  if(n===0){t.textContent="Awaiting Ingredients";sub.textContent="drag stakeholders into the pot";return;}
+  const r=resolveRecipe(true);t.textContent=r.dish.replace(/^.. /,"");
+  sub.textContent=`simmering · ${n} ingredient${n>1?"s":""} · serve when ready`;
+}
+
+/* ====================== POT VISUAL STATE ====================== */
+let propTimers=[];
+function updatePot(){
+  const broth=document.getElementById("broth"),svg=document.getElementById("potSvg"),pz=document.getElementById("potzone");
+  // visual storytelling by dominant ingredient
+  const c=counts;
+  const fwice=c.FWICE||0,prod=(c.Producers||0)+(c.Investors||0),med=c.Media||0,jud=c.Judiciary||0,con=c.Constitution||0;
+  let col,frozen=false;
+  const danger=(100-meters.stability)*0.5+meters.legalRisk*0.5;
+  // dominant-driven colour
+  if(jud>=3){col="#3a78c4";frozen=true;}                 // judiciary freeze blue
+  else if(fwice>=3){col="#8a1f12";}                       // FWICE dark red
+  else if(med>=3){col="#b06a1e";}                         // media amber-brown
+  else if(con>=2 && danger<50){col="#1f8a5c";}           // constitution green
+  else if(danger<40)col="#1c6f64";
+  else if(danger<62)col="#a9842f";
+  else col="#9a2c1c";
+  broth.setAttribute("fill",col);
+  svg.classList.toggle("frozen",frozen);
+  pz.classList.toggle("frozen",frozen);
+  // flame size
+  const fg=document.getElementById("flameGroup"),sc=0.6+heatVal/100*0.9;
+  fg.style.transform=`scale(${sc})`;fg.style.transformOrigin="130px 230px";
+  fg.style.opacity=frozen?0.25:1;
+  boilLevel=frozen?0.05:Math.min(1,danger/70+heatVal/220);
+  // money rain when producers heavy
+  if(prod>=3 && Math.random()<0.4)emit("char",1,{char:"💰",vy:-1.0,size:13,over:{vy:1.3}});
+  // mic props when media heavy
+  managePropsForMedia(med);
+}
+function managePropsForMedia(med){
+  const want=Math.min(4,med>=2?med-1:0);
+  const wrap=document.querySelector(".potwrap");
+  if(!wrap)return;
+  const existing=wrap.querySelectorAll(".prop");
+  if(existing.length<want){
+    for(let i=existing.length;i<want;i++){
+      const p=document.createElement("div");p.className="prop";p.textContent="🎤";
+      const x=90+Math.random()*100,y=60+Math.random()*20;
+      p.style.left=x+"px";p.style.top=y+"px";wrap.appendChild(p);
+      p.animate([{transform:"translateY(20px) rotate(-20deg)",opacity:0},{transform:"translateY(-6px) rotate(8deg)",opacity:1}],{duration:500,fill:"forwards",easing:"cubic-bezier(.2,1.4,.4,1)"});
+    }
+  }else if(existing.length>want){
+    for(let i=want;i<existing.length;i++){const p=existing[i];p.animate([{opacity:1},{opacity:0,transform:"translateY(16px)"}],{duration:300,fill:"forwards"});setTimeout(()=>p.remove(),320);}
+  }
+}
+let boilLevel=0.2;
+
+/* ====================== FX CANVAS ====================== */
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let particles=[];
+function sizeCanvas(){const wrap=fx.parentElement;fx.width=wrap.clientWidth;fx.height=wrap.clientHeight;}
+window.addEventListener("resize",sizeCanvas);
+function potCenter(){return{x:fx.width/2,y:fx.height*0.42};}
+function emit(type,n,opts={}){
+  const c=potCenter();
+  for(let i=0;i<n;i++)particles.push(Object.assign({type,x:c.x+(Math.random()-.5)*80,y:c.y+(Math.random()-.5)*20,
+    vx:(Math.random()-.5)*1.2,vy:-(0.6+Math.random()*1.6),life:1,size:6+Math.random()*8,rot:Math.random()*6.28,char:opts.char||null,color:opts.color||"#fff"},opts.over||{}));
+}
+function loop(){
+  ctx.clearRect(0,0,fx.width,fx.height);
+  if(Math.random()<boilLevel*0.9)emit("steam",1,{});
+  if(boilLevel>0.55&&Math.random()<boilLevel*0.6)emit("bubble",1,{color:"#fff"});
+  for(let i=particles.length-1;i>=0;i--){const p=particles[i];
+    p.x+=p.vx;p.y+=p.vy;p.vy+=(p.char==="💰"||p.char==="💵"?0.06:-0.005);p.life-=p.type==="spark"?0.02:0.012;p.rot+=0.04;
+    if(p.life<=0){particles.splice(i,1);continue;}
+    ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);
+    if(p.type==="steam"){ctx.fillStyle="rgba(220,235,245,"+(p.life*0.25)+")";ctx.beginPath();ctx.arc(0,0,p.size*(2-p.life),0,6.28);ctx.fill();}
+    else if(p.type==="bubble"){ctx.strokeStyle="rgba(255,255,255,"+(p.life*0.5)+")";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,p.size*0.5,0,6.28);ctx.stroke();}
+    else if(p.char){ctx.rotate(p.rot*0.3);ctx.font=(p.size+6)+"px serif";ctx.textAlign="center";ctx.fillText(p.char,0,0);}
+    else if(p.type==="spark"){ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(0,0,p.size*0.4*p.life,0,6.28);ctx.fill();}
+    ctx.restore();}
+  requestAnimationFrame(loop);
+}
+function splash(key){emit("spark",10,{color:"#e8c267"});emit("char",1,{char:ING[key].ico,vy:-2.2,size:14});}
+
+/* ====================== REACTIONS ====================== */
+function reactions(key){
+  const c=counts;
+  if(key==="FWICE"&&c.FWICE>=3){boilLevel=1;emit("bubble",18,{});shakePot();SFX.boil();
+    toast("⚠️","Institutional Overreach Detected — the broth turns blood-red and boils violently.","bad");
+    hostSay("Three scoops of FWICE. Bold. You've now criminalised disagreement. The broth has opinions.");cctv("FWICE overreach. Broth red.","warn");}
+  if(key==="Producers"&&(c.Producers||0)>=3){emit("char",16,{char:"💵",vy:-1.2,size:12,over:{vy:1.4}});SFX.money();
+    toast("💸","Money floods the kitchen. Technicians are quietly disappearing.","bad");
+    hostSay("Money everywhere, technicians nowhere. The credits will thank 'the whole team' and name three executives.");cctv("Capital flood. Technicians fading.","warn");}
+  if(key==="Judiciary"&&c.Judiciary>=3){freeze();SFX.freeze();
+    toast("🧊","Excessive Judicial Intervention — the entire pot freezes blue.","");
+    hostSay("Everything's frozen. Justice will be served. Reheating instructions to follow in 2031.");cctv("Pot frozen. Judiciary supreme.","warn");}
+  if(key==="Constitution"){goldFlash();emit("spark",24,{color:"#ffe7a0"});SFX.gold();
+    toast("📜","Constitutional base added. Industry Stability rises and the broth glows green.","gold");
+    hostSay("Ah, the base stock. Everything tastes more lawful already.");cctv("Constitution added. Stability up.","good");}
+  if(key==="Labour Rights"){emit("char",10,{char:"🎉",vy:-1.8,size:12});
+    toast("✊","Technicians cheer. Public Sentiment rises.","good");cctv("Labour Rights added. Workers cheer.","good");}
+  if(key==="Media"&&(c.Media||0)>=2){toast("📣","Congratulations — four panels now debate a clause none of them have read.","bad");cctv("Media saturation. Microphones deployed.","warn");}
+  if(key==="Government"&&meters.stability<35){toast("🏛️","Government announces a high-level committee to investigate why boiling water is hot. Findings expected after the next election.","");cctv("Government arrives, late as tradition demands.","");}
+  if(key==="Breaking News"){hostSay("You added Breaking News. Somewhere, a panel of nine is shouting about a contract clause that does not exist.");}
+  if(key==="Independent Tribunal"){hostSay("The Independent Tribunal. The grown-up in the room. Watch the legal temperature drop.");cctv("Independent Tribunal seated.","good");}
+}
+function shakePot(){const pz=document.getElementById("potzone");pz.animate([{transform:"translateX(0)"},{transform:"translateX(-6px) rotate(-1deg)"},{transform:"translateX(6px) rotate(1deg)"},{transform:"translateX(0)"}],{duration:260,iterations:3});}
+function freeze(){document.getElementById("freezeflash").animate([{opacity:0},{opacity:1},{opacity:0}],{duration:700});boilLevel=0.05;}
+function goldFlash(){document.getElementById("goldflash").animate([{opacity:0},{opacity:.9},{opacity:0}],{duration:900});}
+function smokeFlash(){document.getElementById("smokeflash").animate([{opacity:0},{opacity:1},{opacity:0}],{duration:1100});}
+
+/* ====================== TOASTS / CCTV ====================== */
+function toast(ico,msg,kind){const wrap=document.getElementById("toasts");const t=document.createElement("div");t.className="toast "+(kind||"");t.innerHTML=`<span class="ti">${ico}</span><span>${msg}</span>`;wrap.appendChild(t);setTimeout(()=>t.remove(),4000);}
+function cctv(msg,kind){
+  const log=document.getElementById("cctvLog");if(!log)return;
+  const now=new Date();const ts=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+":"+String(now.getSeconds()).padStart(2,"0");
+  const row=document.createElement("div");row.innerHTML=`<span class="t">${ts}</span> <span class="${kind}">${msg}</span>`;
+  log.appendChild(row);log.scrollTop=log.scrollHeight;
+  while(log.children.length>40)log.removeChild(log.firstChild);
+}
+
+/* ====================== TOOLTIP ====================== */
+function showTip(e,key){const it=ING[key],tip=document.getElementById("tip");let stats="";
+  for(const s in it.stats){const v=it.stats[s];stats+=`<div class="stat"><div class="s-lab"><span>${s}</span><span>${v}/10</span></div><div class="s-bar"><div class="s-fill" style="width:${v*10}%"></div></div></div>`;}
+  tip.innerHTML=`<div class="t-top"><span class="t-ico">${it.ico}</span><div><div class="t-nm">${key}</div><div class="t-role">${it.role}</div></div></div><div class="t-desc">"${it.desc}"</div>${stats}`;
+  tip.classList.add("show");moveTip(e);}
+function moveTip(e){const tip=document.getElementById("tip");let x=e.clientX+16,y=e.clientY+16;if(x+250>innerWidth)x=e.clientX-256;if(y+220>innerHeight)y=innerHeight-228;tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){document.getElementById("tip").classList.remove("show");}
+
+/* ====================== HEAT ====================== */
+document.getElementById("heat").addEventListener("input",e=>{heatVal=+e.target.value;recalc();});
+
+/* ====================== CRISES ====================== */
+const CRISES=[
+  {emoji:"⚡",title:"Power Cut",
+   desc:"The studio grid trips. Half your dials go dark. The committee cannot see what it is voting on — which, historically, has not stopped it.",
+   opts:[
+     {t:"🔋 Fire up the generator",d:"Lights back instantly. Financial Health takes the hit.",apply:m=>{m.financial-=14;},log:"Generator engaged. Money burned."},
+     {t:"🕯️ Wait it out",d:"Cheaper, but the public watches you fumble in the dark. Sentiment drops.",apply:m=>{m.sentiment-=12;m.media+=6;},log:"Waited in the dark. Public unimpressed."},
+     {t:"🏛️ Request government aid",d:"Power returns with three forms attached. Bureaucracy rises; legal risk eases slightly.",apply:m=>{m.legalRisk-=4;m.confidence-=6;m.stability+=4;},log:"Government aid accepted. Forms in triplicate."},
+   ]},
+  {emoji:"📰",title:"Leaked Memo",
+   desc:"A 'non-cooperation' WhatsApp forward leaks. It bans a technician from every set in the city over an unpaid invoice. Prime time has noticed.",
+   opts:[
+     {t:"🛡️ Defend the union's autonomy",d:"Stand by the body's right to discipline. Welfare holds, but freedom and legal risk worsen.",apply:m=>{m.freedom-=12;m.legalRisk+=12;m.welfare+=4;},log:"Union autonomy defended. Courts intrigued."},
+     {t:"🤝 Refer it to arbitration",d:"De-escalate to a neutral panel. Legal risk falls, confidence rises, media deflates.",apply:m=>{m.legalRisk-=12;m.confidence+=8;m.media-=6;m.freedom+=8;},log:"Referred to arbitration. Adults located."},
+     {t:"📣 Go on television about it",d:"Win the segment, lose the plot. Media spikes, everything else frays.",apply:m=>{m.media+=18;m.stability-=8;m.sentiment-=4;},log:"Took it to prime time. Nuance did not survive."},
+   ]},
+  {emoji:"💸",title:"Investor Flight",
+   desc:"An OTT backer reads the morning headlines and reaches for the exit. A ₹200-crore slate wobbles on a single contractual rumour.",
+   opts:[
+     {t:"📊 Show them the rulebook",d:"Predictable dispute-resolution calms nerves. Confidence and stability up.",apply:m=>{m.confidence+=12;m.stability+=8;m.legalRisk-=4;},log:"Investors shown the rulebook. Pulse steadied."},
+     {t:"🎬 Promise stars instead",d:"Distract with glamour. Financial bump now, welfare and stability pay later.",apply:m=>{m.financial+=10;m.welfare-=8;m.stability-=6;},log:"Promised stars. Booked the problem for later."},
+     {t:"🕊️ Let them walk",d:"Hold your principles. Short-term money hurts; freedom and sentiment hold.",apply:m=>{m.financial-=14;m.freedom+=6;m.sentiment+=4;},log:"Investor walked. Spine intact."},
+   ]},
+];
+function scheduleCrisis(){
+  clearTimeout(crisisTimer);
+  crisisTimer=setTimeout(maybeCrisis,CRISIS_MIN_MS+Math.random()*26000);
+}
+function maybeCrisis(){
+  if(document.querySelector(".modal-bg.show")||order.length===0){scheduleCrisis();return;}
+  triggerCrisis();
+}
+function triggerCrisis(){
+  crisisActive=true;
+  const cr=CRISES[Math.floor(Math.random()*CRISES.length)];
+  // power cut hides meters visually
+  offlineMeters={};
+  if(cr.title==="Power Cut"){const pick=[...M].sort(()=>Math.random()-.5).slice(0,4);pick.forEach(k=>offlineMeters[k]=1);paintMeters();}
+  const body=document.getElementById("crisisBody");
+  body.innerHTML=`<div class="crisis-hero"><div class="crisis-emoji">${cr.emoji}</div><div class="crisis-title">${cr.title}</div><div class="crisis-desc">${cr.desc}</div></div><div class="crisis-opts" id="crisisOpts"></div>`;
+  const wrap=body.querySelector("#crisisOpts");
+  cr.opts.forEach(o=>{const b=document.createElement("button");b.className="crisis-opt";b.innerHTML=`<div class="co-t">${o.t}</div><div class="co-d">${o.d}</div>`;
+    b.onclick=()=>resolveCrisis(cr,o);wrap.appendChild(b);});
+  openModal("crisisBg");
+  SFX.alarm();
+  cctv("CRISIS: "+cr.title,"warn");
+  hostSay(`Crisis in the kitchen — ${cr.title}. Choose quickly, Chef. The committee is watching.`);
+}
+function resolveCrisis(cr,o){
+  // apply to baseMeters so the effect persists through recalc
+  o.apply(baseMeters);
+  for(const k of M)baseMeters[k]=Math.max(0,Math.min(100,baseMeters[k]));
+  offlineMeters={};
+  recalc();
+  SFX.blip();
+  cctv(o.log,"");
+  closeModal("crisisBg");crisisActive=false;
+  toast(cr.emoji,o.log,"");
+  scheduleCrisis();
+}
+
+/* ====================== RECIPE RESOLUTION ====================== */
+function score(){let q=0;q+=meters.stability;q+=meters.sentiment;q+=(100-meters.legalRisk);q+=meters.financial;q+=meters.freedom;q+=meters.welfare;q+=meters.confidence;q+=(100-meters.media);return Math.round(q/8);}
+function allAbove(th){return M.every(k=>{const good=METER_META[k].good;const v=good==="high"?meters[k]:100-meters[k];return v>=th;});}
+function resolveRecipe(preview){
+  const c=counts,n=order.length;
+  if(n===0)return RECIPES.find(r=>r.id==="balanced_industry");
+  if(!preview && allAbove(95))return RECIPES.find(r=>r.id==="impossible");
+  if(preview && allAbove(95))return RECIPES.find(r=>r.id==="impossible");
+  for(const r of RECIPES){if(r.hidden)continue;if(r.match(c))return r;}
+  if(!c.Contracts && n>=3 && meters.stability<45)return RECIPES.find(r=>r.id==="market_collapse");
+  const q=score(),spread=Math.max(...M.map(k=>meters[k]))-Math.min(...M.map(k=>meters[k]));
+  if(q<38)return RECIPES.find(r=>r.id==="market_collapse");
+  if(q>=72&&spread<34)return RECIPES.find(r=>r.id==="balanced_industry");
+  if(q>=60)return RECIPES.find(r=>r.id==="healthy_industry");
+  return RECIPES.find(r=>r.id==="healthy_industry");
+}
+function starsFor(r){
+  const q=score();
+  if(r.id==="impossible")return 6;
+  if(r.id==="independent_arbitration")return Math.max(4,Math.round(q/20));
+  if(r.id==="market_collapse")return 1;
+  if(r.id==="union_monopoly"||r.id==="producer_cartel")return Math.min(2,Math.max(1,Math.round(q/25)));
+  return Math.max(1,Math.min(5,Math.round(q/20)));
+}
+function starStr(n){if(n>=6)return "★★★★★⁺";return "★".repeat(n)+"☆".repeat(5-n);}
+
+/* ====================== MICHELIN INSPECTION REPORT ====================== */
+function clampStars(n){return Math.max(1,Math.min(5,Math.round(n)));}
+function inspectionCategories(){
+  const m=meters;
+  const food=clampStars(score()/20);
+  const governance=clampStars(((100-m.legalRisk)+m.stability)/40);
+  const labour=clampStars((m.welfare+m.sentiment)/40);
+  const producer=clampStars((m.confidence+m.financial)/40);
+  const constitution=clampStars((m.freedom+(100-m.legalRisk)+m.stability)/60);
+  const SAT={
+    Food:["A culinary war crime. The critic requested the bill and an ambulance.","Edible under duress. Pairs well with a strongly worded affidavit.","Competent. Forgettable. The committee will form a sub-committee to discuss it.","Genuinely good. The aftertaste of due process lingers pleasantly.","Sublime. Every stakeholder fed; not one of them banned from the buffet."],
+    Governance:["Anarchy in a stockpot. Three bodies claim to be the head chef.","Governed by whoever shouted last. Minutes taken in crayon.","Functional bureaucracy. Forms exist; some are even read.","Orderly and accountable. Disputes resolved before dessert.","Textbook. No private body holds the ladle of banishment."],
+    "Labour Protection":["Technicians used as garnish. Wages paid in exposure.","Workers tolerated, rarely fed. The backbone remains off-menu.","Adequate. The daily-wage crew got a chair, if not a raise.","Well protected. Someone finally photographed the technicians.","Exemplary. Labour dignity served warm, with the right to dissent intact."],
+    "Producer Satisfaction":["Financiers wept into the consommé and left a one-star review.","Margins thin, nerves thinner. The accountant is lying down.","Cautiously profitable. Glamour intact, antacids on standby.","Confident capital. The slate is funded, the stars are smiling.","Investors euphoric. They'd back the soup for a sequel."],
+    "Constitutional Balance":["Article 19 left to burn at the back of the stove. Inedible.","Freedom of profession slightly singed. Reheat with caution.","Reasonably seasoned. Restrictions present but proportionate.","Beautifully balanced. 19(1)(g) and 19(6) in quiet harmony.","Flawless constitutional base. The Inspector wept, then cited it."]
+  };
+  const rows=[
+    {k:"Food",stars:food},
+    {k:"Governance",stars:governance},
+    {k:"Labour Protection",stars:labour},
+    {k:"Producer Satisfaction",stars:producer},
+    {k:"Constitutional Balance",stars:constitution},
+  ];
+  rows.forEach(r=>r.note=SAT[r.k][r.stars-1]);
+  return rows;
+}
+function inspectorReportNotes(r){
+  const m=meters,c=counts,lines=[];
+  if(r.id==="impossible")lines.push("In thirty years of inspections I have never filed this report. Every gauge above ninety-five. I asked the kitchen to repeat the recipe; they cannot. Neither can I. Six stars on a five-star scale, under protest from the laws of physics.");
+  else if(r.id==="independent_arbitration")lines.push("The chef demonstrated remarkable restraint in avoiding excessive institutional seasoning. Disputes were sent to a neutral arbiter rather than settled with a cleaver. No diner was banned from the restaurant for disliking the soup. This is how the dish is meant to be served.");
+  else if(r.id==="union_monopoly")lines.push("The labour stock was ladled with conviction and absolutely no restraint. One federation now decides who may enter the kitchen, who may leave, and who may never cook in this town again. Flavourful. Faintly authoritarian.");
+  else if(r.id==="producer_cartel")lines.push("Opulent plating; the technicians appear to have been used as stock and strained out. The capital reduction is rich to the point of indigestibility. I tried to count the crew. I could not find them.");
+  else if(r.id==="judicial_supremacy")lines.push("The chef handed every spoon to the courts. The dish is impeccably fair and entirely cold, having waited four years for an interim order on whether it may be reheated.");
+  else if(r.id==="worker_revolution")lines.push("The most heartfelt plate of the evening — worker welfare seasoned generously and served warm. The producers, however, were last seen sprinting toward the fire exit with the cash register.");
+  else if(r.id==="market_collapse")lines.push("There is no kitchen. There is a fire, and several bodies arguing about whose fire it is. The Inspector evacuated. This report was filed from the car park.");
+  else lines.push("A serviceable plate that offends no one and excites few. The committee will table a motion to consider whether to form a panel to evaluate the merits of tabling a motion.");
+  if(m.media>=75)lines.push("Note: four television panels are now litigating the seasoning on air. None have tasted it.");
+  if(m.freedom<=30)lines.push("Note: the right to a profession was found at the back of the freezer, untouched.");
+  if(m.legalRisk>=70)lines.push("Note: I detected three undeclared scoops of institutional overreach. The aftertaste is a writ petition.");
+  if((c.Government||0)>=1&&m.stability<40)lines.push("Note: a high-level committee has been convened to investigate why the boiling water is hot. Findings expected after the next election.");
+  if(m.welfare>=70&&m.confidence<=35)lines.push("Note: labour leaves satisfied; capital leaves a one-star review and a lawyer's card.");
+  return lines;
+}
+function fmtStars(n){return "★".repeat(n)+"☆".repeat(5-n);}
+
+/* ====================== RESTAURANT GUEST REACTIONS ====================== */
+function guestReviews(){
+  const m=meters;
+  const rate=(v)=>Math.max(1,Math.min(5,Math.round(v/20)));
+  return [
+    {av:"🎬",nm:"The Producer",stars:rate(m.confidence),
+     quote:m.confidence>=60?"Profitable AND lawful. I'm stunned.":m.confidence>=35?"Workable. My accountant is nervous.":"You've made my financiers cry. Again."},
+    {av:"🛡️",nm:"The Union (FWICE)",stars:rate(m.welfare),
+     quote:m.welfare>=60?"The workers eat tonight. Good.":m.welfare>=35?"Acceptable. We are watching you.":"Betrayal. Expect a non-cooperation notice."},
+    {av:"🔧",nm:"The Technician",stars:rate((m.welfare+m.freedom)/2),
+     quote:m.welfare>=55?"For once, someone remembered we exist.":"Still waiting to be paid. And photographed."},
+    {av:"🏛️",nm:"The Government",stars:rate(m.stability),
+     quote:"A high-level committee has been formed to commend this dish. It will report after the election."},
+    {av:"📣",nm:"The Media",stars:rate(m.media),
+     quote:m.media>=60?"BREAKING TONIGHT: soup exists. Nine panellists disagree.":"Slow news night. We'll manufacture something."},
+    {av:"⚖️",nm:"The Judiciary",stars:rate(100-m.legalRisk),
+     quote:m.legalRisk<=35?"No infirmity found. Matter disposed of.":m.legalRisk<=60?"Notice issued. Reply in six weeks.":"Reserved. Indefinitely."},
+  ];
+}
+
+/* ====================== SERVE ====================== */
+function serve(){
+  if(order.length===0){toast("🥣","The pot is empty, Chef. Add some stakeholders first.","");return;}
+  if(!counts.Contracts)toast("📝","No Binding Agreements Found — the recipe is unstable without Contracts.","bad");
+  const r=resolveRecipe(false),stars=starsFor(r);
+  if(!unlocked[r.id]||unlocked[r.id]<stars){unlocked[r.id]=stars;localStorage.setItem("ifi_unlocked_v2",JSON.stringify(unlocked));}
+  updateChips();
+  renderResult(r,stars);
+  openModal("resultBg");
+  cctv("SERVED: "+r.name+" ("+stars+"★)",stars>=4?"good":stars<=1?"warn":"");
+  if(r.id==="impossible"){goldFlash();emit("spark",60,{color:"#ffe7a0"});SFX.impossible();hostSay("I... I have no notes. The critic has fainted. You've cooked the uncookable.");}
+  else if(stars>=5){goldFlash();emit("spark",40,{color:"#ffe7a0"});SFX.serveGood();}
+  else if(stars<=1){shakePot();emit("char",14,{char:"🔥",vy:-1.5,size:14});SFX.serveBad();}
+  else SFX.serveGood();
+}
+function renderResult(r,stars){
+  const m=meters;
+  const cats=inspectionCategories();
+  const catHtml=cats.map((c,i)=>`<div class="insp-row" style="animation-delay:${i*0.09}s">
+      <div class="insp-cat">${c.k}</div>
+      <div class="insp-rate"><span class="insp-stars">${fmtStars(c.stars)}</span><span class="insp-note">${c.note}</span></div>
+    </div>`).join("");
+  const notes=inspectorReportNotes(r).map((n,i)=>`<p style="${i===0?'':'color:#9fb0bd;font-size:12.5px;margin-top:8px'}">${i===0?'':''}${n}</p>`).join("");
+  const today="25 May 2026";
+  const overall=clampStars(cats.reduce((a,c)=>a+c.stars,0)/cats.length);
+  const guests=guestReviews();
+  const guestHtml=guests.map((g,i)=>`<div class="guest" style="animation-delay:${i*0.12}s"><span class="g-av">${g.av}</span><div class="g-meta"><div class="g-nm">${g.nm}</div><div class="g-quote">"${g.quote}"</div></div><div class="g-stars">${"★".repeat(g.stars)}${"☆".repeat(5-g.stars)}</div></div>`).join("");
+  const body=document.getElementById("resultBody");
+  body.innerHTML=`
+    <div class="report">
+      <div class="report-top">
+        <div class="report-seal">🎖️</div>
+        <div class="report-title">Michelin Inspection Report</div>
+        <div class="report-sub">Confidential · Filed on behalf of the Guide Rouge des Industries</div>
+      </div>
+      <div class="report-meta">
+        <div><span class="rm-lab">Kitchen</span><span class="rm-val">Indian Film Industry</span></div>
+        <div><span class="rm-lab">Head Chef</span><span class="rm-val">Delegate, Head Chef</span></div>
+        <div><span class="rm-lab">Inspection Date</span><span class="rm-val">${today}</span></div>
+        <div><span class="rm-lab">Committee Session</span><span class="rm-val">${r.dish}</span></div>
+      </div>
+      <div class="report-cats">${catHtml}</div>
+      <div class="report-overall">
+        <span class="ro-lab">Overall Verdict</span>
+        <span class="ro-stars">${starStr(stars)}</span>
+        <span class="ro-name">${r.ico} ${r.name}</span>
+      </div>
+      <div class="report-notes">
+        <div class="rn-head">🖊️ Inspector Notes</div>
+        ${notes}
+      </div>
+      <div class="report-stamp">${stars>=5?'RECOMMENDED':stars>=4?'WORTH A DETOUR':stars<=1?'AVOID':'PASSABLE'}</div>
+    </div>
+
+    <div class="sec"><h4>🍽️ The Restaurant Opens — Guests Arrive</h4>${guestHtml}</div>
+    <div class="sec"><h4>⚖️ Legal Analysis</h4><p>${r.legal}</p></div>
+    <div class="sec"><h4>📜 Constitutional Provisions</h4><div class="prov">${r.prov}</div></div>
+    <div class="sec"><h4>🔥 Committee Crisis</h4><p>${r.crisis}</p></div>
+    <div class="sec"><h4>💰 Economic Impact</h4><p>${r.economy}</p></div>
+    <div class="sec"><h4>🌍 Real-World Precedent</h4><div class="real">${r.real}</div></div>
+    <div class="sec"><h4>🧭 Policy Recommendation</h4><p>${r.policy}</p></div>
+    <div class="timeline"><h4>🗓️ After The Freeze — Committee Timeline</h4>
+      <div class="tl-row"><span class="tl-date">25 May 2026</span><span><span class="tl-mark tl-good">✓ Historical.</span> Freeze date. Everything up to here is on the record.</span></div>
+      <div class="tl-row"><span class="tl-date">26 May 2026</span><span><span class="tl-mark ${stars>=4?'tl-good':'tl-warn'}">${stars>=4?'✓ Resolution tabled.':'⚠ Committee crisis begins.'}</span> ${stars>=4?'Your recipe is moved as a draft resolution.':'Your recipe triggers the next session\'s emergency debate.'}</span></div>
+      <div class="tl-row"><span class="tl-date">Beyond</span><span><span class="tl-mark ${stars>=4?'tl-good':'tl-bad'}">${stars>=4?'Precedent set.':'Unresolved.'}</span> ${r.id==='impossible'?'Historians refuse to believe the minutes.':stars>=4?'Future disputes cite your kitchen.':'The question returns to the stove.'}</span></div>
+    </div>
+    <div class="again-row">
+      <button class="again-ghost" onclick="closeModal('resultBg')">Keep Tasting</button>
+      <button class="again-primary" onclick="closeModal('resultBg');emptyPot();afterServeReset();">Cook Another Recipe</button>
+    </div>`;
+  setTimeout(()=>{
+    body.querySelectorAll(".insp-row").forEach((g,i)=>setTimeout(()=>g.classList.add("in"),i*100));
+    body.querySelectorAll(".guest").forEach((g,i)=>setTimeout(()=>g.classList.add("in"),600+i*120));
+  },120);
+}
+
+function afterServeReset(){
+  SFX.blip();
+  scheduleCrisis();
+}
+
+/* ====================== RECIPE BOOK ====================== */
+function openBook(){
+  const grid=document.getElementById("bookGrid");grid.innerHTML="";
+  const total=RECIPES.length,got=Object.keys(unlocked).length;
+  document.getElementById("bookProgress").textContent=`${got} of ${total} dishes discovered — every dish hides a different legal verdict`;
+  for(const r of RECIPES){const u=unlocked[r.id];const el=document.createElement("div");el.className="rb-card"+(u?"":" locked");
+    const showName=u?r.name:(r.hidden?"???????":r.name);
+    el.innerHTML=`<h5>${u?r.ico:"🔒"} ${showName}</h5>${u?`<div class="dish">${r.dish}</div>`:""}${u?`<div class="stars-sm">${starStr(u)}</div>`:""}<div class="recipe-line">${u?r.line:(r.hidden?"A dish no committee has ever plated.":"???")}</div>${u?`<div class="recipe-line" style="margin-top:6px;font-style:italic;color:#9fb0bd">${r.policy}</div>`:`<div class="lockmsg">🔒 Cook to discover</div>`}`;
+    grid.appendChild(el);}
+  openModal("bookBg");
+}
+function updateChips(){
+  document.getElementById("recipesChip").textContent=`${Object.keys(unlocked).length} / ${RECIPES.length} dishes`;
+  document.getElementById("ingChip").textContent=`${Object.keys(ING).filter(isVisible).length} / ${Object.keys(ING).length} ingredients`;
+}
+
+/* ====================== BRIEF ====================== */
+function openBrief(){
+  document.getElementById("briefBody").innerHTML=`
+    <div class="sec" style="border:none;padding-top:0"><h4>🍲 The Question Simmering On The Stove</h4>
+      <p>Do trade bodies like <b>FWICE</b> hold the authority to ban individuals from an <i>entire industry</i> over what is, at heart, a <b>contractual dispute</b>?</p></div>
+    <div class="sec"><h4>📜 The Base Stock — Article 19(1)(g)</h4>
+      <div class="prov">Every citizen has the right to practise any profession, or carry on any occupation, trade or business. Restrictions are allowed only if they are <b>reasonable</b> (Article 19(6)) — proportionate, fair, and not arbitrary.</div></div>
+    <div class="sec"><h4>🔪 The Tension</h4>
+      <p>A union may bargain, organise, and discipline its own members. But when a body issues an industry-wide <b>"non-cooperation"</b> order that stops anyone from hiring a person over a billing dispute, it begins to exercise <b>state-like power</b> over livelihoods — without a court, without due process, without appeal.</p></div>
+    <div class="sec"><h4>🧪 How To Play</h4>
+      <p>You start with <b>six</b> ingredients. Drag stakeholders into the pot; the eight dials shift live. <b>Fuse</b> the right pairs to grow your pantry (try clashing institutions). Survive <b>kitchen crises</b>. Plate one of <b>nine dishes</b> — from Union Monopoly to five-star Arbitration Soup. And somewhere, a sixth-star dish no committee has ever achieved.</p>
+      <p style="color:#9fb0bd;font-size:12.5px">Pick your pace at the title: <b>Relaxed</b> (sandbox), <b>Committee</b> (crises, no clock), or <b>Live MUN</b> (faster crises and a draining constitutional-stability clock — plate before it hits zero). Sound is synthesised live; mute it any time from the top bar.</p></div></div>
+    <div class="again-row"><button class="again-primary" onclick="closeModal('briefBg')">Start Cooking</button></div>`;
+  openModal("briefBg");
+}
+
+/* ====================== MODALS ====================== */
+function openModal(id){document.getElementById(id).classList.add("show");}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+document.querySelectorAll(".modal-bg").forEach(bg=>{bg.addEventListener("click",e=>{if(e.target===bg&&bg.id!=="crisisBg")bg.classList.remove("show");});});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-bg").forEach(b=>{if(b.id!=="crisisBg")b.classList.remove("show");});});
+</script>
+</body>
+</html>
